@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>نُسُكي — Nusuki</title>
+<meta name="nusuki-page" content="1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="نُسُكي: دليل العمرة المفردة خطوةً بخطوة، بالنية والأدعية وعدّاد الأشواط، ويعمل دون إنترنت.">
+<meta name="theme-color" content="#1d3a63">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nusuki">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/readex-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Amiri;font-weight:400;font-display:swap;src:url(fonts/amiri-400.woff2) format("woff2")}
+@font-face{font-family:Amiri;font-weight:700;font-display:swap;src:url(fonts/amiri-700.woff2) format("woff2")}
+@font-face{font-family:Readex;font-weight:400;font-display:swap;src:url(fonts/readex-400.woff2) format("woff2")}
+@font-face{font-family:Readex;font-weight:600;font-display:swap;src:url(fonts/readex-600.woff2) format("woff2")}
+:root{color-scheme:light;--bg:#fff;--ink:#14233a;--soft:#56637a;--field:#e8eff9;--line:#cdd8e8;--deep:#1d3a63;--ondeep:#fff;--peach:#fde5d7;--peachink:#6d3216;--gold:#eeb04e;--mark:#1f5fb0;--fs:1}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d1829;--ink:#eef3fa;--soft:#a8b6cb;--field:#17273f;--line:#2b405f;--deep:#9cc2f5;--ondeep:#0d1829;--peach:#3b2a2a;--peachink:#fbd3bd;--mark:#8dbcff}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 Readex,"Segoe UI",Tahoma,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
+h1{font:700 40px/1.3 Amiri,serif}h2{font:700 27px/1.4 Amiri,serif}h3{font-size:16px;font-weight:600}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button,.btn{min-height:48px;border:0;border-radius:14px;padding:8px 18px;background:var(--field);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation}
+button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.main{background:var(--deep);color:var(--ondeep);font-weight:600}
+.wrap{max-width:720px;margin:auto;padding-right:max(18px,env(safe-area-inset-right));padding-left:max(18px,env(safe-area-inset-left))}
+svg{display:block;max-width:100%}
+.soft{color:var(--soft)}
+
+/* home */
+.hero{display:flex;justify-content:center;position:relative;background:#1d3a63;color:#fff;overflow:hidden}
+.hero svg{flex:none;max-width:none;overflow:visible;--h:clamp(490px,70vh,620px);height:var(--h);width:calc(var(--h)*.77)}
+.hero .say{position:absolute;top:0;right:0;left:0;padding-top:calc(16px + env(safe-area-inset-top));text-align:center}
+.hero h1{font-size:62px;line-height:1.6}
+.hero p{font-size:17px;margin-top:6px}
+.start{margin-top:-30px;position:relative}
+.start .btn{width:100%;min-height:62px;font-size:18px;background:#eeb04e;color:#14233a;font-weight:600}
+.saved{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--field)}
+.saved svg{flex:none;margin-top:3px}
+.saved b{display:block;font-weight:600}
+.saved small{display:block;font-size:14px;line-height:1.7;color:var(--soft)}
+.saved button{margin-top:8px;background:var(--bg)}
+section{padding-block:34px 0}
+.path{margin-top:10px;position:relative}
+.path a{display:flex;gap:16px;align-items:center;padding:10px 0;text-decoration:none;min-height:62px}
+.path li{position:relative}
+.path li+li::before{content:"";position:absolute;right:21px;top:-12px;height:24px;width:2px;background:var(--line)}
+.path i{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--field);font-style:normal;font-weight:600;position:relative}
+.path .ok i{background:var(--deep);color:var(--ondeep)}
+.path .now i{background:var(--gold);color:#14233a}
+.path b{font-weight:600;display:block;line-height:1.5}
+.path span span{font-size:14px;color:var(--soft);display:block;line-height:1.6}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.tools a{background:var(--field);border-radius:16px;padding:16px;text-decoration:none;min-height:112px;display:flex;flex-direction:column;justify-content:flex-end}
+.tools b{font:700 21px/1.4 Amiri,serif}.tools span{font-size:14px;color:var(--soft);line-height:1.6}
+.fadl{background:var(--peach);color:var(--peachink);margin-top:38px;padding-block:26px}
+.fadl p{font:400 20px/2 Amiri,serif}.fadl p+p{margin-top:10px}
+footer{padding-block:26px calc(30px + env(safe-area-inset-bottom));font-size:14px;color:var(--soft)}
+footer p+p{margin-top:8px}
+
+/* inner pages */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar .wrap{display:flex;align-items:center;gap:8px;min-height:62px}
+.bar b{flex:1;font:700 21px/1.4 Amiri,serif}
+.bar button,.bar .btn{padding:0;width:48px;flex:none}
+.seg{display:flex;gap:4px;padding-top:16px}
+.seg i{flex:1;height:6px;border-radius:3px;background:var(--line)}.seg .ok{background:var(--deep)}.seg .now{background:var(--gold)}
+.page{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.page h1{margin-top:12px}
+.nia{background:var(--deep);color:var(--ondeep);border-radius:20px;padding:16px 20px 20px;margin-top:18px}
+.nia div{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.nia button{min-height:44px;padding:4px 14px;background:transparent;color:inherit;border:1px solid currentColor;font-size:14px}
+.dua,.nia p{font-family:Amiri,serif;font-size:calc(25px*var(--fs));line-height:2.05}
+.nia p{margin-top:6px}
+.note{margin-top:16px}
+.count{margin-top:22px;text-align:center}
+.count .fig{max-width:330px;margin:auto}
+.count output{display:block;font:700 30px/1.4 Amiri,serif;margin-top:8px}
+.count .main,.count .big{width:100%;min-height:72px;font-size:18px;margin-top:12px}
+.count .big{background:var(--gold);color:#14233a;font-weight:600;border-radius:18px}
+.count .big:disabled{opacity:1;background:var(--field);color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.duas{margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
+.pick{display:flex;align-items:center;gap:8px;text-align:center}
+.pick b{flex:1;font:700 22px/1.4 Amiri,serif}.pick button{width:48px;padding:0}
+.pick small{display:block;font:400 14px/1.5 Readex,Tahoma,sans-serif;color:var(--soft)}
+.how{margin-top:16px;font-size:15px;color:var(--soft);font-family:Readex,Tahoma,sans-serif}
+.rep{display:flex;gap:8px;margin-top:8px}
+.rep .hit{flex:1;background:var(--field);justify-content:space-between;font-weight:600;position:relative;overflow:hidden}
+.rep .hit u{position:absolute;top:0;bottom:0;right:0;background:var(--gold);opacity:.38;text-decoration:none}
+.rep .hit span{position:relative}
+.rep button:last-child{width:48px;padding:0}
+.rak{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.rak div{background:var(--field);border-radius:16px;padding:14px 16px}
+.rak span{font-size:14px;color:var(--soft)}.rak b{display:block;font:700 21px/1.6 Amiri,serif}
+.adab li{padding:16px 0;border-bottom:1px solid var(--line)}
+.foot{position:fixed;bottom:0;right:0;left:0;background:var(--bg);border-top:1px solid var(--line);z-index:5}
+.foot .wrap{display:flex;gap:10px;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.foot .main{flex:1;min-height:54px}.foot .btn{min-height:54px}
+.foot .wait{background:var(--field);color:var(--ink)}
+.done{text-align:center;padding-top:40px}.done svg{margin:auto}.done h1{margin-top:20px}.done .btn{margin-top:24px}
+
+dialog{border:0;border-radius:22px;padding:20px;width:min(440px,calc(100vw - 28px));max-height:86vh;overflow:auto;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(6,14,27,.6)}
+dialog header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+dialog header button{width:48px;padding:0}
+fieldset{border:0;padding:0;margin:18px 0 0}legend{font-weight:600;padding:0;margin-bottom:8px}
+.opt{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.opt [aria-pressed=true]{background:var(--deep);color:var(--ondeep);font-weight:600}
+input[type=text]{width:100%;min-height:48px;margin-top:10px;border:1px solid var(--soft);border-radius:14px;background:var(--bg);padding:8px 14px;font-size:16px}
+.try{margin-top:10px}
+@media(min-width:640px){.tools{grid-template-columns:repeat(4,minmax(0,1fr))}.hero h1{font-size:88px}}
+@media(max-width:350px){.tools,.rak{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{opacity:.35}}}
+</style>
+</head>
+<body>
+<div id="app"><noscript><p style="padding:24px">تحتاج هذه الصفحة إلى تفعيل JavaScript.</p></noscript></div>
+<dialog id="sheet"></dialog>
+<script>
+{
+'use strict';
+
+/* ---------- النصوص: الأدعية منقولة كما هي دون تصرّف ---------- */
+const TAWAF_DUAS = [
+  [{"d":"اللَّهُمَّ إِنِّي أَسْأَلُكَ بِاسْمِكَ الَّذِي يُمْشَى بِهِ عَلَى ظُلَلِ (طُلَلِ) الْمَاءِ، كَمَا يُمْشَى بِهِ عَلَى جُدَدِ الأَرْضِ، وَأَسْأَلُكَ بِاسْمِكَ الَّذِي يَهْتَزُّ لَهُ عَرْشُكَ، وَأَسْأَلُكَ بِاسْمِكَ الَّذِي تَهْتَزُّ لَهُ أَقْدَامُ مَلَائِكَتِكَ، وَأَسْأَلُكَ بِاسْمِكَ الَّذِي دَعَاكَ بِهِ مُوسَى مِنْ جَانِبِ الطُّورِ فَاسْتَجَبْتَ لَهُ، وَأَلْقَيْتَ عَلَيْهِ مَحَبَّةً مِنْكَ، وَأَسْأَلُكَ بِاسْمِكَ الَّذِي غَفَرْتَ بِهِ لِمُحَمَّدٍ (صَلَّى اللهُ عَلَيْهِ وَآلِهِ) مَا تَقَدَّمَ مِنْ ذَنْبِهِ وَمَا تَأَخَّرَ، وَأَتْمَمْتَ عَلَيْهِ نِعْمَتَكَ أَنْ تَفْعَلَ بِي..."},{"h":"وَتَذْكُرُ حَاجَتَكَ."}],
+  [{"d":"اللَّهُمَّ إِنِّي إِلَيْكَ فَقِيرٌ، وَإِنِّي خَائِفٌ مُسْتَجِيرٌ، فَلَا تُغَيِّرْ جِسْمِي، وَلَا تُبَدِّلِ اسْمِي، سَائِلُكَ فَقِيرُكَ، مِسْكِينُكَ بِبَابِكَ، فَتَصَدَّقْ عَلَيْهِ بِالْجَنَّةِ. اللَّهُمَّ الْبَيْتُ بَيْتُكَ، وَالْحَرَمُ حَرَمُكَ، وَالْعَبْدُ عَبْدُكَ، وَهَذَا مَقَامُ الْعَائِذِ الْمُسْتَجِيرِ بِكَ مِنَ النَّارِ، فَأَعْتِقْنِي وَوَالِدَيَّ، وَأَهْلِي، وَوُلْدِي، وَإِخْوَانِي الْمُؤْمِنِينَ مِنَ النَّارِ يَا جَوَادُ يَا كَرِيمُ."}],
+  [{"d":"اللَّهُمَّ أَدْخِلْنِي الْجَنَّةَ بِرَحْمَتِكَ، وَأَجِرْنِي مِنَ النَّارِ، وَعَافِنِي مِنَ السُّقْمِ، وَأَوْسِعْ عَلَيَّ مِنَ الرِّزْقِ الْحَلَالِ، وَادْرَأْ عَنِّي شَرَّ فَسَقَةِ الْجِنِّ وَالْإِنْسِ، وَشَرَّ فَسَقَةِ الْعَرَبِ وَالْعَجَمِ."},{"h":"ثُمَّ تَقُولُ:"},{"d":"يَا ذَا الْمَنِّ وَالطَّوْلِ، وَالْجُودِ وَالْكَرَمِ، إِنَّ عَمَلِي ضَعِيفٌ فَضَاعِفْهُ لِي، وَتَقَبَّلْهُ مِنِّي، إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ."}],
+  [{"d":"يَا اللهُ، يَا وَلِيَّ الْعَافِيَةِ، وَخَالِقَ الْعَافِيَةِ، وَرَازِقَ الْعَافِيَةِ، وَالْمُنْعِمَ بِالْعَافِيَةِ، وَالْمَنَّانَ بِالْعَافِيَةِ، وَالْمُتَفَضِّلَ بِالْعَافِيَةِ، عَلَيَّ وَعَلَى جَمِيعِ خَلْقِكَ، يَا رَحْمَنَ الدُّنْيَا وَالْآخِرَةِ وَرَحِيمَهُمَا، صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ، وَارْزُقْنِي الْعَافِيَةَ، وَدَوَامَ الْعَافِيَةِ، وَتَمَامَ الْعَافِيَةِ، وَشُكْرَ الْعَافِيَةِ، فِي الدُّنْيَا وَالْآخِرَةِ، بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِينَ."}],
+  [{"d":"الْحَمْدُ لِلَّهِ الَّذِي شَرَّفَكِ وَعَظَّمَكِ، وَالْحَمْدُ لِلَّهِ الَّذِي بَعَثَ مُحَمَّداً نَبِيّاً، وَجَعَلَ عَلِيّاً إِمَاماً، اللَّهُمَّ اهْدِ لَهُ خِيَارَ خَلْقِكَ، وَجَنِّبْهُ شِرَارَ خَلْقِكَ، رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ."}],
+  [{"d":"اللَّهُمَّ الْبَيْتُ بَيْتُكَ، وَالْعَبْدُ عَبْدُكَ، وَهَذَا مَقَامُ الْعَائِذِ بِكَ مِنَ النَّارِ. اللَّهُمَّ مِنْ قِبَلِكَ الرَّوْحُ وَالْفَرَجُ وَالْعَافِيَةُ، اللَّهُمَّ إِنَّ عَمَلِي ضَعِيفٌ فَضَاعِفْهُ لِي، وَاغْفِرْ لِي مَا اطَّلَعْتَ عَلَيْهِ مِنِّي وَخَفِيَ عَلَى خَلْقِكَ، أَسْتَجِيرُ بِاللهِ مِنَ النَّارِ."}],
+  [{"d":"اللَّهُمَّ إِنَّ عِنْدِي أَفْوَاجاً مِنْ ذُنُوبٍ، وَأَفْوَاجاً مِنْ خَطَايَا، وَعِنْدَكَ أَفْوَاجٌ مِنْ رَحْمَةٍ، وَأَفْوَاجٌ مِنْ مَغْفِرَةٍ، يَا مَنِ اسْتَجَابَ لِأَبْغَضِ خَلْقِهِ إِذْ قَالَ: (أَنْظِرْنِي إِلَى يَوْمِ يُبْعَثُونَ)، فَاسْتَجِبْ لِي. اللَّهُمَّ قَنِّعْنِي بِمَا رَزَقْتَنِي، وَبَارِكْ لِي فِيمَا آتَيْتَنِي."}]
+];
+const SAI_DUAS = [
+  [{"h":"يَقُولُ سَبْعَ مَرَّاتٍ:"},{"d":"اللَّهُ أَكْبَرُ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ","n":7},{"h":"ثُمَّ يَقُولُ ثَلَاثَ مَرَّاتٍ:"},{"d":"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ، وَهُوَ حَيٌّ لَا يَمُوتُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ","n":3},{"h":"ثُمَّ يَقُولُ ثَلَاثَ مَرَّاتٍ:"},{"d":"اللَّهُ أَكْبَرُ عَلَى مَا هَدَانَا، وَالْحَمْدُ لِلَّهِ عَلَى مَا أَوْلَانَا، وَالْحَمْدُ لِلَّهِ الْحَيِّ الدَّائِمِ، وَأَشْهَدُ أَنَّ مُحَمَّداً عَبْدُهُ وَرَسُولُهُ، لَا نَعْبُدُ إِلَّا إِيَّاهُ، مُخْلِصِينَ لَهُ الدِّينَ وَلَوْ كَرِهَ الْمُشْرِكُونَ","n":3},{"h":"ثُمَّ يَقُولُ ثَلَاثَ مَرَّاتٍ:"},{"d":"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ وَالْيَقِينَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ","n":3}],
+  [{"d":"اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ وَنَصَرَ عَبْدَهُ، وَغَلَبَ الْأَحْزَابَ وَحْدَهُ، فَلَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ وَحْدَهُ، اللَّهُمَّ بَارِكْ لِي فِي الْمَوْتِ وَفِيمَا بَعْدَ الْمَوْتِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ ظُلْمَةِ الْقَبْرِ وَوَحْشَةِ اللَّحْدِ، اللَّهُمَّ أَظِلَّنِي فِي ظِلِّ عَرْشِكَ يَوْمَ لَا ظِلَّ إِلَّا ظِلُّكَ، اللَّهُمَّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيراً، اجْزِهِمَا بِالْإِحْسَانِ إِحْسَاناً وَبِالسَّيِّئَاتِ غُفْرَاناً، اللَّهُمَّ إِنِّي أَسْأَلُكَ حُسْنَ الظَّنِّ بِكَ، عَلَى كُلِّ حَالٍ وَصِدْقَ النِّيَّةِ فِي التَّوَكُّلِ عَلَيْكَ، وَصَلَّى اللَّهُ عَلَى مُحَمَّدٍ وَآلِهِ الطَّيِّبِينَ الطَّاهِرِينَ."}],
+  [{"d":"أَسْتَوْدِعُ اللَّهَ الرَّحْمَنَ الرَّحِيمَ، الَّذِي لَا تَضِيعُ وَدَائِعُهُ، دِينِي وَنَفْسِي وَأَهْلِي وَمَالِي وَوَلَدِي، اللَّهُمَّ اسْتَعْمِلْنِي عَلَى كِتَابِكَ وَسُنَّةِ نَبِيِّكَ، وَتَوَفَّنِي عَلَى مِلَّتِهِ وَأَعِذْنِي مِنَ الْفِتْنَةِ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُمَّ اغْفِرْ وَارْحَمْ، وَتَجَاوَزْ عَمَّا تَعْلَمُ، إِنَّكَ أَنْتَ الْأَعَزُّ الْأَجَلُّ الْأَكْرَمُ، اللَّهُمَّ إِنِّي أَسْأَلُكَ حُسْنَ الظَّنِّ بِكَ، عَلَى كُلِّ حَالٍ وَصِدْقَ النِّيَّةِ فِي التَّوَكُّلِ عَلَيْكَ، رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا، رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْراً كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِنْ قَبْلِنَا، رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ، وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا، أَنْتَ مَوْلَانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ."}],
+  [{"h":"يَقُولُ مِئَةَ مَرَّةٍ:"},{"d":"الْحَمْدُ لِلَّهِ","n":100},{"h":"وَمِئَةَ مَرَّةٍ:"},{"d":"سُبْحَانَ اللَّهِ","n":100}],
+  [{"d":"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ وَفِتْنَتِهِ وَغُرْبَتِهِ وَوَحْشَتِهِ وَظُلْمَتِهِ وَضِيقِهِ وَضَنْكِهِ، اللَّهُمَّ أَظِلَّنِي فِي ظِلِّ عَرْشِكَ يَوْمَ لَا ظِلَّ إِلَّا ظِلُّكَ، يَا رَبَّ الْعَفْوِ، يَا مَنْ أَمَرَ بِالْعَفْوِ، يَا مَنْ هُوَ أَوْلَى بِالْعَفْوِ، يَا مَنْ يُثِيبُ عَلَى الْعَفْوِ، الْعَفْوَ، الْعَفْوَ، الْعَفْوَ، يَا جَوَادُ يَا كَرِيمُ، يَا قَرِيبُ يَا بَعِيدُ، ارْدُدْ عَلَيَّ نِعْمَتَكَ، وَاسْتَعْمِلْنِي بِطَاعَتِكَ وَمَرْضَاتِكَ، ارْحَمْنِي يَا مَنْ لَا يُخَيِّبُ سَائِلَهُ، وَلَا يَنْفَدُ نَائِلُهُ، صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ، وَأَجِرْنِي مِنَ النَّارِ بِرَحْمَتِكَ، اللَّهُمَّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيراً، اجْزِهِمَا بِالْإِحْسَانِ إِحْسَاناً وَبِالسَّيِّئَاتِ غُفْرَاناً، اللَّهُمَّ إِنِّي أَسْأَلُكَ حُسْنَ الظَّنِّ بِكَ، عَلَى كُلِّ حَالٍ وَصِدْقَ النِّيَّةِ فِي التَّوَكُّلِ عَلَيْكَ، وَصَلَّى اللَّهُ عَلَى مُحَمَّدٍ وَآلِهِ الطَّيِّبِينَ الطَّاهِرِينَ."}],
+  [{"d":"بِسْمِ اللَّهِ وَبِاللَّهِ وَاللَّهُ أَكْبَرُ، وَصَلَّى اللَّهُ عَلَى مُحَمَّدٍ وَأَهْلِ بَيْتِهِ، اللَّهُمَّ اغْفِرْ وَارْحَمْ، وَتَجَاوَزْ عَمَّا تَعْلَمُ، إِنَّكَ أَنْتَ الْأَعَزُّ الْأَجَلُّ الْأَكْرَمُ، وَاهْدِنِي لِلَّتِي هِيَ أَقْوَمُ، اللَّهُمَّ إِنَّ عَمَلِي ضَعِيفٌ فَضَاعِفْهُ لِي، وَتَقَبَّلْهُ مِنِّي، اللَّهُمَّ لَكَ سَعْيِي، وَبِكَ حَوْلِي وَقُوَّتِي، تَقَبَّلْ مِنِّي عَمَلِي، يَا مَنْ يَقْبَلُ عَمَلَ الْمُتَّقِينَ، يَا ذَا الْمَنِّ وَالْفَضْلِ وَالْكَرَمِ وَالنَّعْمَاءِ وَالْجُودِ، اغْفِرْ لِي ذُنُوبِي، إِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ حُسْنَ الظَّنِّ بِكَ، عَلَى كُلِّ حَالٍ وَصِدْقَ النِّيَّةِ فِي التَّوَكُّلِ عَلَيْكَ، وَصَلَّى اللَّهُ عَلَى مُحَمَّدٍ وَآلِهِ الطَّيِّبِينَ الطَّاهِرِينَ."}],
+  [{"d":"يَا رَبَّ الْعَفْوِ، يَا مَنْ أَمَرَ بِالْعَفْوِ، يَا مَنْ هُوَ أَوْلَى بِالْعَفْوِ، يَا مَنْ يُثِيبُ عَلَى الْعَفْوِ، الْعَفْوَ، الْعَفْوَ، الْعَفْوَ، يَا جَوَادُ يَا كَرِيمُ، يَا قَرِيبُ يَا بَعِيدُ، ارْدُدْ عَلَيَّ نِعْمَتَكَ، وَاسْتَعْمِلْنِي بِطَاعَتِكَ وَمَرْضَاتِكَ، رَبِّ اغْفِرْ وَارْحَمْ، وَتَجَاوَزْ عَمَّا تَعْلَمُ، إِنَّكَ أَنْتَ الْأَعَزُّ الْأَجَلُّ الْأَكْرَمُ، اللَّهُمَّ إِنِّي أَسْأَلُكَ حُسْنَ الظَّنِّ بِكَ، عَلَى كُلِّ حَالٍ وَصِدْقَ النِّيَّةِ فِي التَّوَكُّلِ عَلَيْكَ، وَصَلَّى اللَّهُ عَلَى مُحَمَّدٍ وَآلِهِ الطَّيِّبِينَ الطَّاهِرِينَ."}]
+];
+const ADAB = [
+  "يستحب الاغتسال قبل دخول مكة، ودخولها بسكينة ووقار.",
+  "أن يكون حال دخول المسجد حافياً على سكينة ووقار وخشوع.",
+  {"x":"أن يقف على باب المسجد ويقول:","dua":"«السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، بِسْمِ اللَّهِ وَبِاللَّهِ وَمِنَ اللَّهِ، وَمَا شَاءَ اللَّهُ، وَالسَّلَامُ عَلَى أَنْبِيَاءِ اللَّهِ وَرُسُلِهِ، وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، وَالسَّلَامُ عَلَى إِبْرَاهِيمَ خَلِيلِ اللَّهِ، وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ»."},
+  {"x":"أن يستلم الحجر ويقبله، فإن لم يستطع أن يقبله يستلمه بيده، فإن لم يستطع استلامه أشار إليه وقال:","dua":"«اللَّهُمَّ أَمَانَتِي أَدَّيْتُهَا، وَمِيثَاقِي تَعَاهَدْتُهُ لِتَشْهَدَ لِي بِالْمُوَافَاةِ. اللَّهُمَّ تَصْدِيقاً بِكِتَابِكَ وَعَلَى سُنَّةِ نَبِيِّكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَنَّ مُحَمَّداً عَبْدُهُ وَرَسُولُهُ، آمَنْتُ بِاللَّهِ، وَكَفَرْتُ بِالْجِبْتِ وَالطَّاغُوتِ وَبِاللَّاتِ وَالْعُزَّى، وَعِبَادَةِ الشَّيْطَانِ وَعِبَادَةِ كُلِّ نِدٍّ يُدْعَى مِنْ دُونِ اللَّهِ تَعَالَى»، فَإِنْ لَمْ تَسْتَطِعْ أَنْ تَقُولَ هَذَا كُلَّهُ فَبَعْضَهُ."},
+  "أن يصلي على النبي صلى الله عليه وآله كلما انتهى إلى باب الكعبة.",
+  {"x":"أن يقول فيما بين الركن اليماني والحجر الأسود:","dua":"«رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ»."},
+  "أن يقرأ في صلاة الطواف في الركعة الأولى بعد الحمد التوحيد، وفي الثانية بعد الحمد الجحد (الكافرون)."
+];
+const FADL = [
+  "روي عن رسول الله (صلى الله عليه وآله): الحجة ثوابها الجنة، والعمرة كفارة لكل ذنب.",
+  "ورد عن رسول الله (صلى الله عليه وآله): العمرة إلى العمرة كفارة لما بينهما.",
+  "روي عن رسول الله (صلى الله عليه وآله): أربعة لا تُرد لهم دعوة حتى تفتح لهم أبواب السماء وتصير إلى العرش: الوالد لولده، والمظلوم على مَنْ ظلمه، والمعتمر حتى يرجع، والصائم حتى يفطر."
+];
+const TALBIYA = 'لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ لَبَّيْكَ.';
+const ORD = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع'];
+const QURBA = 'قُرْبَةً إِلَى اللَّهِ تَعَالَى';
+const RAKAAT = { first: 'الحمد ثم التوحيد', second: 'الحمد ثم الكافرون' };
+
+const STEPS = [
+  { id: 'ihram', t: 'الإحرام', w: 'في الميقات، قبل دخول مكة',
+    nia: u => `أُحْرِمُ ${u} ${QURBA}`,
+    note: ['واجبات الإحرام ثلاثة: النية خالصةً لله تعالى، ولبس ثوبي الإحرام للرجل، والتلبية مقارنةً للنية.'] },
+  { id: 'talbiya', t: 'التلبية', w: 'مع نية الإحرام مباشرة', kind: 'talbiya' },
+  { id: 'tawaf', t: 'الطواف', w: 'عند الوصول إلى المسجد الحرام', kind: 'tawaf',
+    nia: u => `أَطُوفُ حَوْلَ هَذَا الْبَيْتِ سَبْعَةَ أَشْوَاطٍ ${u} ${QURBA}`,
+    note: ['سبعة أشواط حول الكعبة، تبدأ بالحجر الأسود وتنتهي به، والكعبة عن يسارك.'] },
+  { id: 'salat', t: 'صلاة الطواف', w: 'بعد الطواف، خلف مقام إبراهيم (ع)', kind: 'salat',
+    nia: u => `أُصَلِّي رَكْعَتَيِ الطَّوَافِ ${u} ${QURBA}`,
+    note: ['ركعتان كصلاة الصبح، ثم توجّه إلى الصفا.'] },
+  { id: 'sai', t: 'السعي', w: 'بعد صلاة الطواف', kind: 'sai',
+    nia: u => `أَسْعَى بَيْنَ الصَّفَا وَالْمَرْوَةِ سَبْعَةَ أَشْوَاطٍ ${u} ${QURBA}`,
+    note: ['سبعة أشواط تبدأ بالصفا وتنتهي بالمروة. الذهاب شوط، والرجوع شوط.'] },
+  { id: 'taqsir', t: 'الحلق أو التقصير', w: 'بعد السعي',
+    nia: (u, n) => `أُقَصِّرُ (أَوْ أَحْلِقُ) لِلْإِحْلَالِ مِنْ إِحْرَامِ الْعُمْرَةِ الْمُفْرَدَةِ${n} ${QURBA}`,
+    note: ['يتخيّر الرجل بين حلق الرأس والتقصير، والتقصير قصّ شيء من شعر الرأس أو اللحية أو الشارب. وتقصّر المرأة من شعرها ولا تحلق.'] },
+  { id: 'nisa', t: 'طواف النساء', w: 'بعد الحلق أو التقصير', kind: 'tawaf',
+    nia: u => `أَطُوفُ حَوْلَ هَذَا الْبَيْتِ سَبْعَةَ أَشْوَاطٍ طَوَافَ النِّسَاءِ ${u} ${QURBA}`,
+    note: ['سبعة أشواط كالطواف الأول، ويؤدّيه الرجال والنساء.'] },
+  { id: 'salatnisa', t: 'صلاة طواف النساء', w: 'بعد طواف النساء، خلف مقام إبراهيم (ع)', kind: 'salat',
+    nia: u => `أُصَلِّي رَكْعَتَيْ طَوَافِ النِّسَاءِ ${u} ${QURBA}`,
+    note: ['ركعتان كصلاة الصبح، وبهما تتم أعمال العمرة المفردة.'] },
+];
+const TASBIH = [['اللَّهُ أَكْبَرُ', 34], ['الْحَمْدُ لِلَّهِ', 33], ['سُبْحَانَ اللَّهِ', 33]];
+
+/* ---------- الحالة: تُحفظ على الجهاز فقط ---------- */
+const KEY = 'nusuki';
+const fresh = () => ({ step: 0, on: false, end: false, laps: {}, talbiya: 0, reps: {}, tasbih: 0, proxy: false, name: '', fs: 1 });
+let S = fresh();
+try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { /* لا شيء محفوظ */ }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* التخزين مغلق */ } };
+
+const $ = s => document.querySelector(s);
+const app = $('#app'), sheet = $('#sheet');
+const num = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const ic = (d, s = 24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I = {
+  home: ic('<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>'),
+  list: ic('<path d="M4 6h11M4 12h11M4 18h11"/><path d="M20 6h.01M20 12h.01M20 18h.01"/>'),
+  set: ic('<path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="3"/><circle cx="8" cy="16" r="3"/>'),
+  back: ic('<path d="M9 5l7 7-7 7"/>'), fwd: ic('<path d="M15 5l-7 7 7 7"/>'),
+  x: ic('<path d="M6 6l12 12M18 6L6 18"/>'), undo: ic('<path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 010 12" transform="translate(0 -4)"/>', 20),
+  ok: ic('<path d="M5 13l4 4 10-11"/>'), wait: ic('<path d="M12 4v10M8 10l4 4 4-4M5 20h14"/>'), warn: ic('<path d="M12 7v6M12 17h.01"/><circle cx="12" cy="12" r="9"/>'),
+};
+
+let route = '', peek = null, saved = 'wait', installEvent = null, holdUntil = 0;
+
+/* ---------- الرسوم ---------- */
+// منظر من فوق: الحِجر أعلى، والحجر الأسود أسفل اليمين، والطواف عكس عقارب الساعة.
+function kaabaRings(done) {
+  const R = 7, rings = [];
+  for (let i = 0; i < R; i++) {
+    const r = 74 + i * 11, a = Math.PI / 4, g = 5 / r;
+    const p = t => `${(170 + r * Math.cos(t)).toFixed(1)} ${(170 + r * Math.sin(t)).toFixed(1)}`;
+    const cls = i === done ? ' class="pulse"' : '';
+    rings.push(`<path${cls} d="M${p(a - g)}A${r} ${r} 0 1 0 ${p(a + g)}" fill="none" stroke-width="7" stroke-linecap="round" stroke="${i < done ? 'var(--deep)' : i === done ? 'var(--gold)' : 'var(--line)'}"/>`);
+  }
+  return `<svg class="fig" viewBox="0 0 340 340" role="img" aria-label="الكعبة من فوق، أتممت ${num(done)} من ${num(R)} أشواط">
+  ${rings.join('')}
+  <path d="M144 131A26 24 0 01196 131" fill="var(--field)"/><path d="M144 131A26 24 0 01196 131" fill="none" stroke="#b98a6c" stroke-width="4"/>
+  <text x="170" y="128" font-family="Readex,Tahoma" font-size="11" fill="var(--ink)" text-anchor="middle">الحِجر</text>
+  <rect x="142" y="142" width="56" height="56" rx="2" fill="#17171c"/><path d="M142 142h56v56h-56z" fill="none" stroke="#eeb04e" stroke-width="3"/>
+  <rect x="195" y="172" width="6" height="14" fill="#eeb04e"/><circle cx="198" cy="198" r="6.5" fill="#fff" stroke="#17171c" stroke-width="4"/>
+  <path d="M206 206L292 292" stroke="var(--ink)" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <g font-family="Readex,Tahoma" font-size="13" fill="var(--ink)" text-anchor="middle"><text x="296" y="312">الحجر الأسود</text><text x="296" y="329" fill="var(--soft)">من هنا تبدأ</text></g>
+  </svg>`;
+}
+function saiLanes(done) {
+  const rows = ORD.map((_, i) => {
+    const y = 12 + i * 16, out = i % 2 === 0, c = i < done ? 'var(--deep)' : i === done ? 'var(--gold)' : 'var(--line)';
+    const head = out ? `M46 ${y - 5}l-7 5 7 5` : `M294 ${y - 5}l7 5-7 5`;
+    return `<g${i === done ? ' class="pulse"' : ''} stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M42 ${y}H298"/><path d="${head}" stroke-width="4"/></g>`;
+  }).join('');
+  const hill = x => `<path d="M${x - 40} 184C${x - 36} 160 ${x - 30} 150 ${x - 22} 146C${x - 16} 132 ${x - 8} 124 ${x} 126C${x + 9} 122 ${x + 16} 136 ${x + 21} 148C${x + 30} 152 ${x + 37} 166 ${x + 40} 184Z" fill="#c99a7b"/><path d="M${x} 126C${x + 9} 122 ${x + 16} 136 ${x + 21} 148C${x + 30} 152 ${x + 37} 166 ${x + 40} 184H${x + 12}C${x + 14} 166 ${x + 2} 152 ${x} 126Z" fill="#9c6d52"/>`;
+  return `<svg class="fig" viewBox="0 0 340 212" role="img" aria-label="المسعى، أتممت ${num(done)} من ٧ أشواط">${hill(300)}${hill(40)}${rows}
+  <g font-family="Readex,Tahoma" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="middle"><text x="300" y="205">الصفا</text><text x="40" y="205">المروة</text></g></svg>`;
+}
+function heroArt() {
+  const people = [];
+  [[74, 21], [98, 29], [124, 38], [152, 48], [182, 59], [214, 71]].forEach(([rx, ry], k) => {
+    const n = 16 + k * 7;
+    for (let i = 0; i < n; i++) {
+      const a = (i + (k * 37 % 10) / 10 + Math.sin(i * 9 + k) * .22) / n * 2 * Math.PI;
+      people.push([200 + rx * Math.cos(a), 398 + ry * Math.sin(a), (i * 7 + k * 3) % 5]);
+    }
+  });
+  people.sort((a, b) => a[1] - b[1]);
+  const man = ([x, y, c]) => { const s = .62 + (y - 320) / 260; return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(2)})"><ellipse cx="3" cy="1" rx="6" ry="2" fill="#8d7f93" opacity=".5"/><path d="M-4 0Q-5-13 0-14Q5-13 4 0Z" fill="${['#fff', '#fff', '#fbf3ec', '#2c3450', '#f3e6dc'][c]}"/><circle cy="-16.500" r="3.200" fill="${c === 3 ? '#2c3450' : '#8a5a41'}"/></g>`; };
+  const minaret = (x, h) => `<g transform="translate(${x} 332)"><path d="M-7 0V-${h}H7V0Z" fill="#f1dccf"/><path d="M1 0V-${h}H7V0Z" fill="#d3b2a8"/><path d="M-10-${h * .45 | 0}h20v5h-20zM-10-${h}h20v5h-20z" fill="#fff2e8"/><path d="M-5-${h}v-24h10v24z" fill="#f1dccf"/><path d="M1-${h}v-24h4v24z" fill="#d3b2a8"/><path d="M-6-${h + 24}Q-5-${h + 34} 0-${h + 42}Q5-${h + 34} 6-${h + 24}Z" fill="#eeb04e"/><path d="M0-${h + 42}v-10" stroke="#eeb04e" stroke-width="2"/></g>`;
+  let arches = '';
+  for (let x = -1500; x < 1900; x += 26) arches += `<path d="M${x + 5} 334v-24q0-10 8-14q8 4 8 14v24z" fill="#8a7391"/>`;
+  return `<svg viewBox="0 0 400 520" aria-hidden="true">
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1d3a63"/><stop offset=".42" stop-color="#3f669c"/><stop offset=".72" stop-color="#e9a98f"/><stop offset="1" stop-color="#ffd9b0"/></linearGradient><linearGradient id="fl" x2="0" y2="1"><stop stop-color="#ead3cb"/><stop offset="1" stop-color="#fffaf5"/></linearGradient></defs>
+  <path d="M-1500-400H1900V-60H-1500z" fill="#1d3a63"/><path d="M-1500-60H1900V340H-1500z" fill="url(#sky)"/>
+  <path d="M-1500 280L-1320 240L-1160 278L-980 222L-800 270L-640 236L-400 300L-250 262L-120 286L-30 236L48 268L120 226L196 262L286 218L350 258L430 230L560 276L800 250L960 282L1130 228L1300 274L1500 236L1700 280L1900 250V340H-1500z" fill="#a4778b" opacity=".55"/>
+  ${minaret(46, 118)}${minaret(354, 118)}${minaret(-150, 100)}${minaret(550, 100)}
+  <path d="M-1500 288H1900V336H-1500z" fill="#f1dccf"/><path d="M-1500 284H1900v6H-1500z" fill="#fff2e8"/>${arches}
+  <path d="M-1500 334H1900V640H-1500z" fill="url(#fl)"/>
+  <g fill="none" stroke="#d9bfba" stroke-width="1.500">${[86, 111, 138, 167, 198, 232].map((r, i) => `<ellipse cx="200" cy="398" rx="${r}" ry="${25 + i * 10.4}"/>`).join('')}</g>
+  ${people.filter(p => p[1] < 398).map(man).join('')}
+  <path d="M152 404L206 418L290 396L250 392Z" fill="#8d7f93" opacity=".45"/>
+  <path d="M152 296L206 304V418L152 402Z" fill="#101014"/><path d="M206 304L252 294V398L206 418Z" fill="#26252d"/><path d="M152 296L198 288L252 294L206 304Z" fill="#4a4852"/>
+  <path d="M152 320L206 329V340L152 330Z" fill="#c98a2b"/><path d="M206 329L252 318V328L206 340Z" fill="#f3bd62"/>
+  <path d="M215 356L230 352V398L215 404Z" fill="#f3bd62"/><path d="M222.500 354V401" stroke="#a8690c" stroke-width="1"/>
+  ${people.filter(p => p[1] >= 398).map(man).join('')}</svg>`;
+}
+
+/* ---------- أجزاء مشتركة ---------- */
+const forWhom = () => S.proxy ? ` نِيَابَةً عَنْ ${esc(S.name.trim() || 'فُلَان')}` : '';
+const niyya = s => s.nia ? `<div class="nia"><div><span>النية</span><button data-do="copy">نسخ</button></div><p>${s.nia('لِلْعُمْرَةِ الْمُفْرَدَةِ' + forWhom(), forWhom())}</p></div>` : '';
+const notes = s => (s.note || []).map(n => `<p class="note">${n}</p>`).join('');
+const bar = (t, more = '') => `<div class="bar"><div class="wrap"><a class="btn" href="#" aria-label="الرئيسية">${I.home}</a><b>${t}</b>${more}<button data-do="settings" aria-label="الإعدادات">${I.set}</button></div></div>`;
+function duaBody(lines, key) {
+  return lines.map((l, i) => {
+    if (l.h) return `<p class="how">${l.h}</p>`;
+    const id = `${key}-${i}`, c = Math.min(S.reps[id] || 0, l.n || 0);
+    return `<p class="dua">${l.d}</p>` + (l.n ? `<div class="rep"><button class="hit" id="r-${id}" data-do="rep" data-id="${id}" data-n="${l.n}" ${c >= l.n ? 'disabled' : ''}><u style="width:${c / l.n * 100}%"></u><span>${c >= l.n ? 'اكتمل' : 'عُدّ'}</span><span>${num(c)} من ${num(l.n)}</span></button><button data-do="rep0" data-id="${id}" aria-label="تصفير العدّاد">${I.undo}</button></div>` : '');
+  }).join('');
+}
+function duaPager(list, key, now) {
+  const i = peek ?? Math.min(now ?? 0, 6);
+  return `<div class="duas"><div class="pick"><button data-do="peek" data-i="${i - 1}" id="pk-a" ${i ? '' : 'disabled'} aria-label="الدعاء السابق">${I.back}</button><b>دعاء الشوط ${ORD[i]}${now === i ? '<small>شوطك الحالي</small>' : ''}</b><button data-do="peek" data-i="${i + 1}" id="pk-b" ${i < 6 ? '' : 'disabled'} aria-label="الدعاء التالي">${I.fwd}</button></div>${duaBody(list[i], key + i)}</div>`;
+}
+function lapCounter(s) {
+  const n = S.laps[s.id] || 0, sai = s.kind === 'sai', end = n >= 7, held = Date.now() < holdUntil;
+  const where = end ? (sai ? 'أتممت السعي عند المروة' : 'أتممت سبعة أشواط') : `الشوط ${ORD[n]}`;
+  const sub = end ? '' : sai ? (n % 2 ? 'من المروة إلى الصفا' : 'من الصفا إلى المروة') : (n ? 'واصل حتى تحاذي الحجر الأسود' : 'ابدأ من محاذاة الحجر الأسود');
+  const label = end ? 'اكتملت الأشواط السبعة' : held ? `سُجّل الشوط ${ORD[n - 1]}` : sai ? `وصلتُ ${n % 2 ? 'الصفا' : 'المروة'}: أتممت الشوط ${ORD[n]}` : `أتممت الشوط ${ORD[n]}`;
+  return `<div class="count">${sai ? saiLanes(n) : kaabaRings(n)}<output aria-live="polite">${where}</output><p class="soft">${sub}</p>
+  <button class="big" id="lap" data-do="lap" ${end || held ? 'disabled' : ''}>${label}</button>
+  <div class="two"><button data-do="unlap" id="unlap" ${n ? '' : 'disabled'}>تراجع شوطًا</button><button data-do="lap0" ${n ? '' : 'disabled'}>إعادة العدّ</button></div></div>`;
+}
+
+/* ---------- الصفحات ---------- */
+const savedText = {
+  wait: ['جارٍ الحفظ على جهازك', 'أبقِ الصفحة مفتوحة لحظات وأنت متصل بالإنترنت.', 'wait'],
+  ok: ['محفوظ على جهازك، ويعمل دون إنترنت', '', 'ok'],
+  no: ['لم يُحفظ على جهازك بعد', 'أعد فتح الصفحة وأنت متصل بالإنترنت، من المتصفح الأساسي في جوالك وليس من داخل تطبيق آخر.', 'warn'],
+};
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+function savedBox() {
+  const [a, b, i] = savedText[saved], ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let more = b;
+  if (!standalone()) more += (more ? ' ' : '') + (ios ? 'أضفه إلى الشاشة الرئيسية من زر المشاركة، ثم افتحه من أيقونته مرة واحدة قبل السفر وأنت متصل.' : 'أضفه إلى الشاشة الرئيسية ليسهل فتحه في الحرم.');
+  return `<div class="saved" id="saved" role="status">${I[i]}<div><b>${a}</b>${more ? `<small>${more}</small>` : ''}${installEvent && !standalone() ? '<button data-do="install">إضافة إلى الشاشة الرئيسية</button>' : ''}</div></div>`;
+}
+function home() {
+  const s = STEPS[S.step], n = S.laps[s.id] || 0;
+  const go = S.on && !S.end ? `تابع عمرتك: ${s.t}${s.kind === 'tawaf' || s.kind === 'sai' ? (n >= 7 ? '' : `، الشوط ${ORD[n]}`) : ''}` : 'ابدأ العمرة';
+  return `<div class="hero">${heroArt()}<div class="say"><h1>نُسُكي</h1><p>دليلك في العمرة المفردة، خطوةً بخطوة</p></div></div>
+  <main class="wrap"><div class="start"><a class="btn" href="#umra-run" data-do="go">${go}</a></div>${savedBox()}
+  <section><h2>أعمال العمرة المفردة</h2><ol class="path">${STEPS.map((x, i) => `<li class="${S.on && (i < S.step || S.end) ? 'ok' : S.on && i === S.step ? 'now' : ''}"><a href="#umra-run" data-do="jump" data-i="${i}"><i>${num(i + 1)}</i><span><b>${x.t}</b><span>${x.w}</span></span></a></li>`).join('')}</ol></section>
+  <section><h2>أدعية وعدّادات</h2><div class="tools"><a href="#tawaf-duas"><b>أدعية الطواف</b><span>لكل شوط دعاء</span></a><a href="#sai-duas"><b>أدعية السعي</b><span>مع عدّاد التكرار</span></a><a href="#tasbih"><b>تسبيح الزهراء (ع)</b><span>٣٤ ثم ٣٣ ثم ٣٣</span></a><a href="#adab"><b>آداب ومستحبات</b><span>دخول مكة والمسجد</span></a></div></section></main>
+  <div class="fadl"><div class="wrap">${FADL.slice(0, 2).map(f => `<p>${f}</p>`).join('')}</div></div>
+  <footer class="wrap"><p>الأعمال هنا وفق مذهب أهل البيت (عليهم السلام). وللتفاصيل والمسائل الخاصة ارجع إلى مرجع تقليدك أو مرشد حملتك.</p><p>نصوص الأدعية والنيات من دليل حملة الخلف للحج والعمرة. وتقدّمك محفوظ على جهازك وحده.</p></footer>`;
+}
+function run() {
+  const i = S.step, s = STEPS[i];
+  if (S.end) return `${bar('العمرة المفردة')}<main class="wrap page done">${kaabaRings(7).replace('class="fig"', 'width="230" height="230"')}<h1>تمّت أعمال العمرة المفردة</h1><p class="note">عمرة متقبّلة، وذنب مغفور، وسعي مشكور.</p><div class="two"><button data-do="prev">رجوع</button><button class="main" data-do="restart">بدء عمرة جديدة</button></div></main>`;
+  const lap = s.kind === 'tawaf' || s.kind === 'sai', n = S.laps[s.id] || 0, wait = lap && n < 7;
+  let body = '';
+  if (s.kind === 'talbiya') body = `<div class="nia"><div><span>التلبية</span><button data-do="copy">نسخ</button></div><p>${TALBIYA}</p></div><p class="note">تُقال مقارنةً للنية، وكرّرها ما شئت.</p><div class="count"><output aria-live="polite">${num(S.talbiya)}</output><button class="big" id="tl" data-do="tl">لبّيك</button><div class="two"><button data-do="untl" ${S.talbiya ? '' : 'disabled'}>تراجع</button><button data-do="tl0" ${S.talbiya ? '' : 'disabled'}>تصفير</button></div></div>`;
+  else body = niyya(s) + notes(s);
+  if (s.kind === 'salat') body += `<div class="rak"><div><span>الركعة الأولى</span><b>${RAKAAT.first}</b></div><div><span>الركعة الثانية</span><b>${RAKAAT.second}</b></div></div>`;
+  if (lap) body += lapCounter(s) + (s.kind === 'sai' ? duaPager(SAI_DUAS, 's', n) : duaPager(TAWAF_DUAS, 't', n));
+  return `${bar('العمرة المفردة', `<button data-do="steps" aria-label="كل المراحل">${I.list}</button>`)}<main class="wrap page"><div class="seg" aria-hidden="true">${STEPS.map((_, k) => `<i class="${k < i ? 'ok' : k === i ? 'now' : ''}"></i>`).join('')}</div>
+  <h1>${s.t}</h1><p class="soft">المرحلة ${num(i + 1)} من ${num(STEPS.length)}. ${s.w}</p>${body}</main>
+  <nav class="foot"><div class="wrap"><button data-do="prev" ${i ? '' : 'disabled'}>السابق</button><button class="main${wait ? ' wait' : ''}" data-do="next">${i < STEPS.length - 1 ? 'التالي: ' + STEPS[i + 1].t : 'إتمام العمرة'}</button></div></nav>`;
+}
+function tasbih() {
+  let n = S.tasbih, k = 0;
+  while (k < 3 && n >= TASBIH[k][1]) { n -= TASBIH[k][1]; k++; }
+  const end = k === 3;
+  return `${bar('تسبيح الزهراء (ع)')}<main class="wrap page"><div class="count">${`<svg class="fig" viewBox="0 0 340 250" role="img" aria-label="${num(S.tasbih)} من ١٠٠">${Array.from({ length: 100 }, (_, i) => { const a = -Math.PI / 2 - i / 100 * 2 * Math.PI, g = i < 34 ? 0 : i < 67 ? 1 : 2; return `<circle cx="${(170 + 112 * Math.cos(a)).toFixed(1)}" cy="${(125 + 112 * Math.sin(a)).toFixed(1)}" r="${i === 33 || i === 66 || i === 99 ? 5 : 3}" fill="${i < S.tasbih ? ['var(--deep)', 'var(--gold)', 'var(--mark)'][g] : 'var(--line)'}"/>`; }).join('')}<text x="170" y="118" text-anchor="middle" font-family="Amiri,serif" font-size="32" font-weight="700" fill="var(--ink)">${end ? 'تمّ التسبيح' : TASBIH[k][0]}</text><text x="170" y="156" text-anchor="middle" font-family="Readex,Tahoma" font-size="17" fill="var(--soft)">${end ? num(100) : `${num(n)} من ${num(TASBIH[k][1])}`}</text></svg>`}
+  <button class="big" id="tb" data-do="tb" ${end ? 'disabled' : ''}>${end ? 'اكتمل' : 'سبّح'}</button><div class="two"><button data-do="untb" ${S.tasbih ? '' : 'disabled'}>تراجع</button><button data-do="tb0" ${S.tasbih ? '' : 'disabled'}>إعادة</button></div></div></main>`;
+}
+const adab = () => `${bar('آداب ومستحبات')}<main class="wrap page"><ul class="adab">${ADAB.map(a => typeof a === 'string' ? `<li>${a}</li>` : `<li>${a.x}<p class="dua">${a.dua}</p></li>`).join('')}</ul></main>`;
+const PAGES = { 'umra-run': run, 'tawaf-duas': () => `${bar('أدعية الطواف')}<main class="wrap page">${duaPager(TAWAF_DUAS, 't')}</main>`, 'sai-duas': () => `${bar('أدعية السعي')}<main class="wrap page">${duaPager(SAI_DUAS, 's')}</main>`, tasbih, adab };
+
+/* ---------- العرض ---------- */
+function draw(top) {
+  const keep = document.activeElement && document.activeElement.id, y = scrollY;
+  app.innerHTML = (PAGES[route] || home)();
+  scrollTo(0, top ? 0 : y);
+  if (!top && keep && document.getElementById(keep)) document.getElementById(keep).focus({ preventScroll: true });
+  document.documentElement.style.setProperty('--fs', S.fs);
+  awake();
+}
+const go = () => { route = location.hash.slice(1); peek = null; draw(true); };
+const buzz = ms => { if (navigator.vibrate) navigator.vibrate(ms); };
+
+// إبقاء الشاشة مضاءة أثناء الأعمال
+let lock = null;
+async function awake() {
+  const want = route === 'umra-run' && !document.hidden;
+  if (!('wakeLock' in navigator)) return;
+  if (!want && lock) { const l = lock; lock = null; l.release().catch(() => {}); }
+  if (want && !lock) { try { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); } catch { lock = null; } }
+}
+document.addEventListener('visibilitychange', awake);
+
+function openSheet(html) { sheet.innerHTML = html; if (!sheet.open) sheet.showModal(); }
+const settings = () => openSheet(`<header><h2>الإعدادات</h2><button data-do="close" aria-label="إغلاق">${I.x}</button></header>
+  <fieldset><legend>حجم خط الأدعية</legend><div class="opt">${[[.85, 'صغير'], [1, 'عادي'], [1.25, 'كبير'], [1.5, 'أكبر']].map(([v, t]) => `<button data-do="fs" data-v="${v}" aria-pressed="${S.fs === v}" style="padding:4px">${t}</button>`).join('')}</div><p class="dua try">${TALBIYA.slice(0, 44)}</p></fieldset>
+  <fieldset><legend>العمرة عن</legend><div class="opt"><button data-do="who" data-v="" aria-pressed="${!S.proxy}">نفسي</button><button data-do="who" data-v="1" aria-pressed="${S.proxy}">نيابةً عن شخص</button></div>${S.proxy ? `<input type="text" id="who-name" aria-label="اسم المنوب عنه" placeholder="اسم المنوب عنه" maxlength="60" value="${esc(S.name)}">` : ''}</fieldset>
+  <fieldset><legend>البدء من جديد</legend><button data-do="restart" style="width:100%">تصفير العمرة وكل العدّادات</button></fieldset>`);
+const steps = () => openSheet(`<header><h2>المراحل</h2><button data-do="close" aria-label="إغلاق">${I.x}</button></header><ol class="path">${STEPS.map((x, i) => `<li class="${i < S.step ? 'ok' : i === S.step ? 'now' : ''}"><a href="#umra-run" data-do="jump" data-i="${i}"><i>${num(i + 1)}</i><span><b>${x.t}</b><span>${x.w}</span></span></a></li>`).join('')}</ol>`);
+
+// ما يمسح العدّ يحتاج ضغطتين
+function sure(b) {
+  if (b.dataset.sure) return true;
+  const old = b.textContent; b.dataset.sure = 1; b.textContent = 'اضغط مرة أخرى للتأكيد';
+  setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = old; } }, 4000);
+  return false;
+}
+const clear = () => { const { fs, proxy, name } = S; S = Object.assign(fresh(), { fs, proxy, name }); };
+const goStep = i => { S.step = i; S.on = true; S.end = false; peek = null; holdUntil = 0; };
+
+const DO = {
+  go() { if (S.end) clear(); S.on = true; }, jump(b) { goStep(+b.dataset.i); if (sheet.open) sheet.close(); return route === 'umra-run' ? 'top' : 0; },
+  next() { if (S.step < STEPS.length - 1) goStep(S.step + 1); else { S.on = true; S.end = true; } return 'top'; },
+  prev() { if (S.end) S.end = false; else goStep(Math.max(0, S.step - 1)); return 'top'; },
+  lap() {
+    if (Date.now() < holdUntil) return 0;                       // يمنع احتساب ضغطة مزدوجة شوطين
+    const id = STEPS[S.step].id, n = (S.laps[id] || 0) + 1; if (n > 7) return 0;
+    S.on = true; S.laps[id] = n; peek = null; buzz(n === 7 ? [90, 60, 90, 60, 160] : 70);
+    if (n < 7) { holdUntil = Date.now() + 2500; setTimeout(() => { if (route === 'umra-run') draw(); }, 2550); }
+    return 1;
+  },
+  unlap() { const id = STEPS[S.step].id; S.laps[id] = Math.max(0, (S.laps[id] || 0) - 1); holdUntil = 0; peek = null; return 1; },
+  lap0(b) { if (!sure(b)) return 0; S.laps[STEPS[S.step].id] = 0; holdUntil = 0; peek = null; return 1; },
+  peek(b) { peek = +b.dataset.i; return 1; },
+  rep(b) { const n = Math.min(+b.dataset.n, (S.reps[b.dataset.id] || 0) + 1); S.reps[b.dataset.id] = n; buzz(n === +b.dataset.n ? 120 : 20); return 1; },
+  rep0(b) { S.reps[b.dataset.id] = 0; return 1; },
+  tl() { S.talbiya++; buzz(20); return 1; }, untl() { S.talbiya--; return 1; }, tl0(b) { if (!sure(b)) return 0; S.talbiya = 0; return 1; },
+  tb() { S.tasbih++; buzz([34, 67, 100].includes(S.tasbih) ? 150 : 20); return 1; }, untb() { S.tasbih--; return 1; }, tb0(b) { if (S.tasbih < 100 && !sure(b)) return 0; S.tasbih = 0; return 1; },
+  copy(b) {
+    const text = b.closest('.nia').querySelector('p').textContent, say = t => { b.textContent = t; setTimeout(() => { if (b.isConnected) b.textContent = 'نسخ'; }, 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => say('تم النسخ'), () => say('تعذّر النسخ')); else say('تعذّر النسخ');
+  },
+  settings, steps, close() { sheet.close(); },
+  fs(b) { S.fs = +b.dataset.v; settings(); return 1; }, who(b) { S.proxy = !!b.dataset.v; settings(); return 1; },
+  restart(b) { if (!S.end && !sure(b)) return 0; clear(); if (sheet.open) sheet.close(); return 'top'; },
+  install() { if (installEvent) { installEvent.prompt(); installEvent = null; return 1; } },
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-do]'); if (!b || b.disabled) { if (e.target === sheet) sheet.close(); return; }
+  const r = DO[b.dataset.do](b); save();
+  if (r) { if (r === 'top' && b.tagName === 'A') e.preventDefault(); draw(r === 'top'); }
+});
+sheet.addEventListener('input', e => { if (e.target.id === 'who-name') { S.name = e.target.value; save(); draw(); } });
+addEventListener('hashchange', go);
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; showSaved(saved); });
+
+/* ---------- الحفظ على الجهاز ---------- */
+function showSaved(v) { saved = v; const el = $('#saved'); if (el) el.outerHTML = savedBox(); }
+async function keepOffline() {
+  if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return showSaved('no');
+  try {
+    if (!navigator.serviceWorker.controller) setTimeout(() => { if (saved === 'wait') showSaved('no'); }, 45000);
+    await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
+  } catch { if (!navigator.serviceWorker.controller) return showSaved('no'); }
+  const reg = await navigator.serviceWorker.ready, ch = new MessageChannel();
+  ch.port1.onmessage = e => showSaved(e.data ? 'ok' : 'no');
+  reg.active.postMessage('saved?', [ch.port2]);
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+}
+go();
+keepOffline();
+}
+</script>
+</body>
+</html>
