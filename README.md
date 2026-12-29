@@ -1,26 +1,25 @@
 # Nusuki · نُسُكي
 
-An Arabic, step-by-step guide to ʿUmrah Mufradah (Ahl al-Bayt school) that works without an internet connection.
+An Arabic, step-by-step guide to ʿUmrah Mufradah (Ahl al-Bayt school) in one file that works without an internet connection.
 
-- `index.html` is the whole page: text, styles and code.
-- `sw.js` saves the page, fonts and icons on the device at the first visit.
-- `fonts/` and `icons/` are bundled, so nothing is loaded from other sites.
+`index.html` holds everything: text, styles, code, pictures and fonts. Rename a copy to `Nusuki.html` and send it on WhatsApp as a **document**.
 
-## Putting it online
+## How it opens
 
-The settings sheet can also download the whole guide as one file (`Nusuki.html`) for computers and Android phones.
-
-Offline saving needs an `https` address. With GitHub Pages: Settings → Pages → Deploy from a branch → choose the branch and `/ (root)`.
-Open the address once with a connection and wait for «محفوظ على جهازك، ويعمل دون إنترنت».
+- **In a browser** (Chrome on Android, any computer): the full app, with counters that vibrate, saved progress and settings.
+- **In a preview that blocks code** (such as the iPhone preview in WhatsApp and Files): the same guide as a plain page. The circuit counters still work by tapping, but go back to the start when the file is closed.
 
 ## Changing it
 
-Edit `index.html` and publish. Phones pick up the new copy at their next opening with a connection and show it the time after.
-If you add, remove or replace any other file, update `FILES` and the number in `CACHE` in `sw.js`.
+Edit the text inside `<div id="plain">` in `index.html`. The app reads its text from there, so each text exists once.
 
+## Putting it online (optional)
+
+With GitHub Pages: Settings → Pages → Deploy from a branch → `main` and `/ (root)`.
+`sw.js` is only for this case: it saves the page on the device at the first visit. Browsers do not allow it inside the HTML file.
 To try it locally: `python3 -m http.server` and open `http://localhost:8000`.
 
 ## Sources
 
 The intentions and duas are taken from the guide of حملة الخلف للحج والعمرة (https://khalaf-for-hajj.github.io/khalaf/). Have a knowledgeable person review the text before sharing it widely.
-Fonts: Amiri and Readex Pro, SIL Open Font License (see `fonts/`).
+Fonts: Amiri and Readex Pro, SIL Open Font License 1.1 (https://openfontlicense.org).

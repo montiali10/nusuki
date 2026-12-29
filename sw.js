@@ -1,23 +1,12 @@
-/* Nusuki offline support.
-   First visit (online): every file below is saved on the device, all or nothing.
+/* Only used when Nusuki is on a web address; the file itself never needs it.
+   Browsers do not allow this part inside index.html, so it is a file of its own.
+   First visit (online): index.html, which holds everything, is saved on the device.
    After that the page always opens from the device, with or without a connection.
-   When there is a connection, a newer index.html is fetched quietly and used at the next opening.
-   If you add, remove or replace a file in FILES, change the number in CACHE. */
-const CACHE = 'nusuki-1';
+   When there is a connection, a newer index.html is fetched quietly and used at the next opening. */
+const CACHE = 'nusuki-2';
 const at = path => new URL(path, self.registration.scope).href;
 const INDEX = at('index.html');
-const FILES = [
-  'index.html',
-  'manifest.webmanifest',
-  'fonts/amiri-400.woff2',
-  'fonts/amiri-700.woff2',
-  'fonts/readex-400.woff2',
-  'fonts/readex-600.woff2',
-  'icons/icon-192.png',
-  'icons/icon-512.png',
-  'icons/maskable-512.png',
-  'icons/apple-touch-icon.png',
-];
+const FILES = ['index.html'];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
