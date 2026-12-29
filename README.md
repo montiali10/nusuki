@@ -8,6 +8,8 @@ An Arabic, step-by-step guide to ʿUmrah Mufradah (Ahl al-Bayt school) that work
 
 ## Putting it online
 
+The settings sheet can also download the whole guide as one file (`Nusuki.html`) for computers and Android phones.
+
 Offline saving needs an `https` address. With GitHub Pages: Settings → Pages → Deploy from a branch → choose the branch and `/ (root)`.
 Open the address once with a connection and wait for «محفوظ على جهازك، ويعمل دون إنترنت».
 
