@@ -453,16 +453,22 @@ const PART = { hero: plain.querySelector('.hero svg').outerHTML, fadl: plain.que
 const ORD = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع'];
 
 /* ---------- الحالة: تُحفظ على الجهاز فقط ---------- */
-const KEY = 'nusuki';
+const KEY = 'nusuki', PLACE = 'nusuki-place';   // العدّ، ثم آخر صفحة وموضع
 const fresh = () => ({ step: 0, on: false, end: false, laps: {}, talbiya: 0, reps: {}, tasbih: 0, proxy: false, name: '', fs: 1 });
-let S = fresh();
-let canSave = true;   // بعض عارضات الملفات تمنع التخزين، فنحتفظ بالعدّ في سجلّ الصفحة ما دامت مفتوحة
-try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || '{}')); localStorage.setItem(KEY, JSON.stringify(S)); }
-catch { canSave = false; S = Object.assign(fresh(), (history.state || {}).nusuki); }
+const stored = key => { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } };
+// بعض عارضات الملفات تمنع التخزين، فنحمل العدّ في عنوان الصفحة نفسه (#الصفحة~العدّ): يبقى بعد التحديث والرجوع ما دامت الصفحة مفتوحة
+const carried = () => {
+  const h = location.hash, only = (k, v) => typeof v === 'string' && k !== 'name' ? 0 : v;   // العنوان قد يأتي من رابط: لا نقبل منه نصًّا إلا الاسم
+  try { return JSON.parse(decodeURIComponent(h.slice(h.indexOf('~') + 1)), only) || {}; } catch { return {}; }
+};
+let canSave = true;
+try { localStorage.setItem(KEY, localStorage.getItem(KEY) || '{}'); } catch { canSave = false; }
+let S = Object.assign(fresh(), canSave ? stored(KEY) : carried());
 const save = () => {
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { canSave = false; }
-  if (!canSave) try { history.replaceState({ nusuki: S }, ''); } catch { /* لا سبيل للحفظ */ }
+  if (!canSave) try { history.replaceState(null, '', `#${route}~${encodeURIComponent(JSON.stringify(S))}`); } catch { /* لا سبيل للحفظ */ }
 };
+const keepPlace = () => { try { localStorage.setItem(PLACE, JSON.stringify({ at: route, peek, y: Math.max(0, Math.round(scrollY)) })); } catch { /* ممنوع */ } };
 
 const $ = s => document.querySelector(s);
 const app = $('#app'), sheet = $('#sheet');
@@ -589,9 +595,36 @@ function draw(top) {
   scrollTo(0, top ? 0 : y);
   if (!top && keep && document.getElementById(keep)) document.getElementById(keep).focus({ preventScroll: true });
   document.documentElement.style.setProperty('--fs', S.fs);
+  if (!document.hidden) keepPlace();
   awake();
 }
-const go = () => { route = location.hash.slice(1); peek = null; save(); draw(true); };
+const go = () => { route = location.hash.slice(1).split('~')[0]; peek = null; save(); draw(true); };
+// عند العودة إلى الصفحة: تفتح حيث توقّف، لا من الغلاف
+function start() {
+  const last = stored(PLACE);
+  if (!location.hash && PAGES[last.at]) try { history.replaceState(null, '', '#' + last.at); } catch { /* يبدأ من الغلاف */ }
+  go();
+  if (last.at !== route) return;
+  if (last.peek in ORD) { peek = last.peek; draw(); }
+  // يتغيّر طول الصفحة حين تجهز الخطوط، فنعيد ضبط الموضع بعدها ما لم يلمس القارئ الصفحة
+  const there = () => scrollTo(0, last.y || 0);
+  let touched = false;
+  for (const e of ['pointerdown', 'wheel', 'keydown']) addEventListener(e, () => { touched = true; }, { once: true, passive: true });
+  addEventListener('load', () => document.fonts.ready.then(() => { if (!touched) there(); }));
+  there();
+}
+let scrolled = 0;
+addEventListener('scroll', () => { clearTimeout(scrolled); scrolled = setTimeout(keepPlace, 200); }, { passive: true });
+// قد تكون الصفحة مفتوحة في نافذة أخرى: خذ آخر عدّ محفوظ حتى لا يمحوه عدّ قديم
+function sync() {
+  if (!canSave || !localStorage.getItem(KEY)) return;
+  const now = Object.assign(fresh(), stored(KEY));
+  if (JSON.stringify(now) === JSON.stringify(S)) return;
+  S = now; peek = null; holdUntil = 0; draw();
+}
+addEventListener('storage', e => { if (e.key === KEY) sync(); });
+addEventListener('pageshow', sync);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
 const buzz = ms => { if (navigator.vibrate) navigator.vibrate(ms); };
 
 // إبقاء الشاشة مضاءة أثناء الأعمال
@@ -681,7 +714,7 @@ async function keepOffline() {
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 }
 plain.remove();
-try { go(); } catch (e) { app.innerHTML = ''; document.body.prepend(plain); document.documentElement.className = ''; throw e; }
+try { start(); } catch (e) { app.innerHTML = ''; document.body.prepend(plain); document.documentElement.className = ''; throw e; }
 keepOffline();
 }
 </script>

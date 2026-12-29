@@ -6,7 +6,8 @@ An Arabic, step-by-step guide to ʿUmrah Mufradah (Ahl al-Bayt school) in one fi
 
 ## How it opens
 
-- **In a browser** (Chrome on Android, any computer): the full app, with counters that vibrate, saved progress and settings.
+- **In a browser** (Chrome on Android, any computer): the full app, with counters that vibrate, saved progress and settings. Closing it and coming back, with or without a connection, opens the same page at the same place with the same counts.
+- **In a viewer that runs code but blocks saving**: the full app. The counts survive a reload while the page stays open, but not closing it.
 - **In a preview that blocks code** (such as the iPhone preview in WhatsApp and Files): the same guide as a plain page. The circuit counters still work by tapping, but go back to the start when the file is closed.
 
 ## Changing it
