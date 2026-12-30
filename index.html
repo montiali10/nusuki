@@ -20,10 +20,11 @@ document.documentElement.className = 'js';
 addEventListener('error', function () { if (!document.getElementById('app').firstChild) document.documentElement.className = ''; });
 </script>
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#14233a;--soft:#56637a;--field:#e8eff9;--line:#cdd8e8;--deep:#1d3a63;--ondeep:#fff;--peach:#fde5d7;--peachink:#6d3216;--gold:#eeb04e;--mark:#1f5fb0;--onlap:#fff;--l0:#1f5fb0;--l1:#0b7570;--l2:#46761c;--l3:#a35a08;--l4:#b83a2a;--l5:#a02f7a;--l6:#6445b5;--fs:1}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d1829;--ink:#eef3fa;--soft:#a8b6cb;--field:#17273f;--line:#2b405f;--deep:#9cc2f5;--ondeep:#0d1829;--peach:#3b2a2a;--peachink:#fbd3bd;--mark:#8dbcff;--onlap:#0d1829;--l0:#82b4f7;--l1:#5fd0c8;--l2:#a5d16f;--l3:#f3b563;--l4:#ff9a88;--l5:#f29ad2;--l6:#bda6ff}}
+:root{color-scheme:light;--bg:#fff;--ink:#14233a;--soft:#435069;--field:#e8eff9;--line:#b7c5da;--deep:#1d3a63;--ondeep:#fff;--peach:#fde5d7;--peachink:#6d3216;--gold:#eeb04e;--mark:#1f5fb0;--onlap:#fff;--l0:#1f5fb0;--l1:#0b7570;--l2:#46761c;--l3:#a35a08;--l4:#b83a2a;--l5:#a02f7a;--l6:#6445b5;--fs:1;--dock:0px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1829;--ink:#eef3fa;--soft:#bcc8da;--field:#17273f;--line:#3a5377;--deep:#9cc2f5;--ondeep:#0d1829;--peach:#3b2a2a;--peachink:#fbd3bd;--mark:#8dbcff;--onlap:#0d1829;--l0:#82b4f7;--l1:#5fd0c8;--l2:#a5d16f;--l3:#f3b563;--l4:#ff9a88;--l5:#f29ad2;--l6:#bda6ff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1829;--ink:#eef3fa;--soft:#bcc8da;--field:#17273f;--line:#3a5377;--deep:#9cc2f5;--ondeep:#0d1829;--peach:#3b2a2a;--peachink:#fbd3bd;--mark:#8dbcff;--onlap:#0d1829;--l0:#82b4f7;--l1:#5fd0c8;--l2:#a5d16f;--l3:#f3b563;--l4:#ff9a88;--l5:#f29ad2;--l6:#bda6ff}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;overscroll-behavior:none;touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 Readex,"Segoe UI",Tahoma,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
 h1{font:700 40px/1.3 Amiri,serif}h2{font:700 27px/1.4 Amiri,serif}h3{font-size:16px;font-weight:600}
@@ -57,7 +58,7 @@ section{padding-block:34px 0}
 .path li+li::before{content:"";position:absolute;right:21px;top:-12px;height:24px;width:2px;background:var(--line)}
 .path i{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--field);font-style:normal;font-weight:600;position:relative}
 .path .ok i{background:var(--deep);color:var(--ondeep)}
-.path .now i{background:var(--gold);color:#14233a}
+.path .now i{background:var(--gold);color:#14233a}.path .short i{background:var(--bg);box-shadow:inset 0 0 0 3px var(--l4);color:var(--l4)}.path .short span span{color:var(--l4);font-weight:600}.path .now span span{color:var(--ink);font-weight:600}
 .path b{font-weight:600;display:block;line-height:1.5}
 .path span span{font-size:14px;color:var(--soft);display:block;line-height:1.6}
 .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
@@ -101,7 +102,7 @@ footer p+p{margin-top:8px}
 .bar button,.bar .btn{padding:0;width:48px;flex:none}
 .seg{display:flex;gap:4px;padding-top:16px}
 .seg i{flex:1;height:6px;border-radius:3px;background:var(--line)}.seg .ok{background:var(--deep)}.seg .now{background:var(--gold)}
-.page{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.page{padding-bottom:calc(var(--dock) + 96px)}
 .page h1{margin-top:12px}
 .nia{background:var(--deep);color:var(--ondeep);border-radius:20px;padding:16px 20px 20px;margin-top:18px}
 .nia div{display:flex;justify-content:space-between;align-items:center;font-weight:600}
@@ -109,10 +110,11 @@ footer p+p{margin-top:8px}
 .dua,.nia p{font-family:Amiri,serif;font-size:calc(25px*var(--fs));line-height:2.05}
 .nia p{margin-top:6px}
 .note{margin-top:16px}
+.note,.how,.adab li,.ban li{font-size:calc(16px*max(1,var(--fs)))}
 .count{margin-top:22px;text-align:center}
 .count .fig{max-width:330px;margin:auto}
 .count output{display:block;font:700 30px/1.4 Amiri,serif;margin-top:8px}
-.count .main,.count .big{width:100%;min-height:72px;font-size:18px;margin-top:12px}
+.count .main,.count .big{width:100%;min-height:96px;font-size:18px;margin-top:12px}
 .count .big{background:var(--gold);color:#14233a;font-weight:600;border-radius:18px}
 .count .lap{background:var(--c);color:var(--onlap)}
 .strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:12px}
@@ -122,15 +124,15 @@ footer p+p{margin-top:8px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
 .duas{margin-top:28px;border-top:1px solid var(--line);padding-top:16px}
 .pick{display:flex;align-items:center;gap:8px;text-align:center}
-.pick b{flex:1;font:700 22px/1.4 Amiri,serif}.pick button{width:48px;padding:0}
+.pick b{flex:1;font:700 22px/1.4 Amiri,serif}.pick>button{width:52px;min-height:52px;padding:0}
 .pick em{display:inline-block;font-style:normal;padding:0 14px;border-radius:10px;background:var(--c);color:var(--onlap)}
-.pick small{display:block;font:400 14px/1.5 Readex,Tahoma,sans-serif;color:var(--soft)}
-.how{margin-top:16px;font-size:15px;color:var(--soft);font-family:Readex,Tahoma,sans-serif}
+.pick .btn,.pick .mine{width:auto;margin-top:6px;padding:4px 14px;font:600 15px/1.5 Readex,Tahoma,sans-serif}.pick small{display:block;font:400 14px/1.5 Readex,Tahoma,sans-serif;color:var(--soft)}
+.how{margin-top:16px;color:var(--soft);font-family:Readex,Tahoma,sans-serif}
 .rep{display:flex;gap:8px;margin-top:8px}
-.rep .hit{flex:1;background:var(--field);justify-content:space-between;font-weight:600;position:relative;overflow:hidden}
+.rep button{min-height:60px}.rep .hit{flex:1;background:var(--field);justify-content:space-between;font-weight:600;position:relative;overflow:hidden}
 .rep .hit u{position:absolute;top:0;bottom:0;right:0;background:var(--gold);opacity:.38;text-decoration:none}
 .rep .hit span{position:relative}
-.rep button:last-child{width:48px;padding:0}
+.rep button:last-child{width:60px;padding:0}
 .rak{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
 .rak div{background:var(--field);border-radius:16px;padding:14px 16px}
 .rak span{font-size:14px;color:var(--soft)}.rak b{display:block;font:700 21px/1.6 Amiri,serif}
@@ -138,23 +140,48 @@ footer p+p{margin-top:8px}
 .ban{margin-top:8px}.ban li{padding:11px 0;border-bottom:1px solid var(--line)}
 .note a{display:inline-flex;align-items:center;min-height:48px;font-weight:600;color:var(--mark)}
 .foot{position:fixed;bottom:0;right:0;left:0;background:var(--bg);border-top:1px solid var(--line);z-index:5}
-.foot .wrap{display:flex;gap:10px;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
-.foot .main{flex:1;min-height:54px}.foot .btn{min-height:54px}
-.foot .wait{background:var(--field);color:var(--ink)}
+.foot .wrap{padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.row{display:flex;gap:10px}.row>*{min-height:58px}.row .main{flex:1;font-size:17px;line-height:1.5;text-align:center}.row .sq{width:58px;padding:0;flex:none}
+.say2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px;line-height:1.5}.say2 b{font-size:19px;font-weight:600;white-space:nowrap}.say2 span{font-size:15px;color:var(--soft)}
+
+/* زر الشوط: يُحتسب بالضغط المطوّل فقط */
+.hold1{width:100%;min-height:78px;flex-direction:column;gap:0;position:relative;overflow:hidden;border-radius:18px;background:var(--c);color:var(--onlap);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.hold1 b{font-size:20px;font-weight:600;line-height:1.5}.hold1 small{font-size:15px;line-height:1.5}.hold1 b,.hold1 small{position:relative}
+.hold1 u{position:absolute;top:0;right:0;bottom:0;left:0;background:var(--onlap);opacity:.32;transform:scaleX(0);transform-origin:right}
+.hold1.on u{transform:scaleX(1);transition:transform .7s linear}
+
+/* شاشة العدّ */
+.lapnow{display:flex;align-items:center;gap:16px;margin-top:14px}.lapnow .fig{flex:none;width:124px}
+.page .lapnow h1{font-size:38px;margin:0;line-height:1.35}.lapnow p{font-size:17px;line-height:1.6}
+.way{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:19px;font-weight:600}.way svg{flex:1;height:26px}.way span{padding:4px 16px;border-radius:12px;background:var(--field)}.way .to{background:var(--c);color:var(--onlap)}
+.wide{width:100%;margin-top:12px}
+.more{margin-top:28px;border-top:1px solid var(--line)}.more summary{min-height:58px;display:flex;align-items:center;font-weight:600;cursor:pointer}.more .nia{margin-top:0}
+.state{display:flex;gap:12px;align-items:center;margin-top:14px;padding:12px 16px;border-radius:14px;background:var(--peach);color:var(--peachink);text-decoration:none;min-height:52px;line-height:1.6}.state svg{flex:none}
+.log{margin-top:12px}.log li{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:42px;border-bottom:1px solid var(--line)}
+.log i{font-style:normal;font-weight:600}.log i::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-left:10px}.log span{color:var(--soft);font-size:15px}
+.ask{display:grid;gap:10px;margin-top:20px}.ask button{min-height:62px;font-size:17px;line-height:1.5;font-weight:600}.ask .risk{background:var(--bg);box-shadow:inset 0 0 0 2px var(--l4);color:var(--l4)}
+.sheetp{font-size:17px;margin-top:8px}
+
+/* ما يظهر فوق الصفحة */
+#flash{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:9;place-items:center;text-align:center;padding:24px;background:var(--c);color:var(--onlap)}#flash.on{display:grid}
+#flash svg{width:132px;height:132px;margin:auto}#flash b{display:block;font:700 46px/1.5 Amiri,serif}#flash p{font-size:22px;line-height:1.7}
+#toast{display:none;position:fixed;right:14px;left:14px;bottom:calc(var(--dock) + max(12px,env(safe-area-inset-bottom)));z-index:6;max-width:520px;margin:auto;padding:8px 18px 8px 8px;border-radius:16px;background:#14233a;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 6px 24px rgba(6,14,27,.35);align-items:center;gap:12px;min-height:60px;line-height:1.5}#toast.on{display:flex}
+#toast span{flex:1}#toast button{background:#fff;color:#14233a;font-weight:600;flex:none}
 .done{text-align:center;padding-top:40px}.done svg{margin:auto}.done h1{margin-top:20px}.done .btn{margin-top:24px}
 
-dialog{border:0;border-radius:22px;padding:20px;width:min(440px,calc(100vw - 28px));max-height:86vh;overflow:auto;background:var(--bg);color:var(--ink)}
+dialog{border:0;border-radius:22px;padding:20px;margin:auto auto max(14px,env(safe-area-inset-bottom));width:min(440px,calc(100vw - 28px));max-height:88vh;overscroll-behavior:contain;overflow:auto;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgba(6,14,27,.6)}
 dialog header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-dialog header button{width:48px;padding:0}
+dialog header button{width:52px;min-height:52px;padding:0}
 fieldset{border:0;padding:0;margin:18px 0 0}legend{font-weight:600;padding:0;margin-bottom:8px}
 .opt{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
 .opt [aria-pressed=true]{background:var(--deep);color:var(--ondeep);font-weight:600}
 input[type=text]{width:100%;min-height:48px;margin-top:10px;border:1px solid var(--soft);border-radius:14px;background:var(--bg);padding:8px 14px;font-size:16px}
 .try{margin-top:10px}
 @media(min-width:640px){.tools{grid-template-columns:repeat(4,minmax(0,1fr))}.hero h1{font-size:88px}}
-@media(max-width:350px){.tools,.rak{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:no-preference){.pulse{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{opacity:.35}}}
+@media(max-width:350px){.tools,.rak{grid-template-columns:minmax(0,1fr)}.lapnow .fig{width:96px}.page .lapnow h1{font-size:32px}.say2 b{font-size:17px}.say2 span,.hold1 small{font-size:14px}}
+@media(max-height:480px){.bar{position:static}.foot .wrap{padding-top:6px;padding-bottom:max(6px,env(safe-area-inset-bottom))}.say2{margin-bottom:4px}.hold1{min-height:56px;flex-direction:row;gap:12px}.row>*{min-height:50px}#flash svg{width:72px;height:72px}}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:p 2.4s ease-in-out 3}@keyframes p{50%{opacity:.35}}}
 </style>
 </head>
 <body>
@@ -433,6 +460,8 @@ input[type=text]{width:100%;min-height:48px;margin-top:10px;border:1px solid var
 </div>
 <div id="app"></div>
 <dialog id="sheet"></dialog>
+<div id="toast" role="status"></div>
+<div id="flash" role="alert"></div>
 <script>
 {
 'use strict';
@@ -454,7 +483,8 @@ const ORD = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'ال
 
 /* ---------- الحالة: تُحفظ على الجهاز فقط ---------- */
 const KEY = 'nusuki', PLACE = 'nusuki-place';   // العدّ، ثم آخر صفحة وموضع
-const fresh = () => ({ step: 0, on: false, end: false, laps: {}, talbiya: 0, reps: {}, tasbih: 0, proxy: false, name: '', fs: 1, rev: 0 });   // rev: رقم آخر حفظ، والأعلى هو الأحدث
+// times: لكل مرحلة وقت البدء ثم وقت إتمام كل شوط. at: وقت آخر تسجيل. old: ما قبل آخر تصفير. theme: ٠ حسب الجهاز، ١ نهاري، ٢ ليلي. rev: رقم آخر حفظ، والأعلى هو الأحدث
+const fresh = () => ({ step: 0, on: false, end: false, laps: {}, times: {}, at: 0, talbiya: 0, reps: {}, tasbih: 0, proxy: false, name: '', fs: 1, theme: 0, old: null, rev: 0 });
 const stored = key => { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } };
 // بعض عارضات الملفات تمنع التخزين، فنحمل العدّ في عنوان الصفحة نفسه (#الصفحة~العدّ): يبقى بعد التحديث والرجوع ما دامت الصفحة مفتوحة
 const carried = () => {
@@ -464,7 +494,7 @@ const carried = () => {
 let canSave = true, first = false;   // first: أول فتح في هذا المتصفح
 try { first = localStorage.getItem(KEY) === null; localStorage.setItem(KEY, localStorage.getItem(KEY) || '{}'); } catch { canSave = false; }
 let S = Object.assign(fresh(), canSave ? stored(KEY) : carried());
-let place = Object.assign({ at: '', peek: null, y: 0, rev: 0 }, stored(PLACE));
+let place = Object.assign({ at: '', peek: null, view: null, y: 0, rev: 0 }, stored(PLACE));
 const carry = () => { if (!canSave) try { history.replaceState(null, '', `#${route}~${encodeURIComponent(JSON.stringify(S))}`); } catch { /* لا سبيل للحفظ */ } };
 const save = () => {
   S.rev++;
@@ -472,7 +502,7 @@ const save = () => {
   carry(); toDisk();
 };
 const keepPlace = () => {
-  place = { at: route, peek, y: Math.max(0, Math.round(scrollY)), rev: place.rev + 1 };
+  place = { at: route, peek, view, y: Math.max(0, Math.round(scrollY)), rev: place.rev + 1 };
   try { localStorage.setItem(PLACE, JSON.stringify(place)); } catch { /* ممنوع */ }
   toDisk();
 };
@@ -519,29 +549,55 @@ const I = {
   set: ic('<path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="3"/><circle cx="8" cy="16" r="3"/>'),
   back: ic('<path d="M9 5l7 7-7 7"/>'), fwd: ic('<path d="M15 5l-7 7 7 7"/>'),
   x: ic('<path d="M6 6l12 12M18 6L6 18"/>'), undo: ic('<path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 010 12" transform="translate(0 -4)"/>', 20),
+  eye: ic('<path d="M3 12s3.500-6 9-6 9 6 9 6-3.500 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.500"/>'),
   ok: ic('<path d="M5 13l4 4 10-11"/>'), wait: ic('<path d="M12 4v10M8 10l4 4 4-4M5 20h14"/>'), warn: ic('<path d="M12 7v6M12 17h.01"/><circle cx="12" cy="12" r="9"/>'),
 };
 
 const isFile = !/^https?:$/.test(location.protocol);
-let route = '', peek = null, saved = 'wait', installEvent = null, holdUntil = 0;
+let route = '', peek = null, saved = 'wait', installEvent = null;
+let view = null;   // مرحلة مفتوحة للقراءة فقط، غير المرحلة المسجّلة في S.step
+
+/* ---------- أين أنت الآن ---------- */
+const isLap = s => s.kind === 'tawaf' || s.kind === 'sai';
+const cur = () => STEPS[S.step];
+const at = id => STEPS.findIndex(x => x.id === id);
+const done = id => S.laps[id] || 0;
+const times = id => Array.isArray(S.times[id]) ? S.times[id] : [];
+const began = s => done(s.id) > 0 || times(s.id).length > 0;
+const short = s => isLap(s) && done(s.id) > 0 && done(s.id) < 7;   // بدأ العدّ ولم يكتمل. أما من لم يعدّ هنا أصلًا فقد أكّد الإتمام بنفسه
+const lastTime = id => times(id)[done(id)] || 0;
+const active = () => S.on && !S.end;
+const where = () => { const s = cur(), n = done(s.id); return s.t + (!isLap(s) || !began(s) ? '' : n >= 7 ? '، اكتملت الأشواط' : `، الشوط ${ORD[n]}`); };
+const whose = () => S.proxy ? (esc(S.name.trim()) || 'شخص لم تكتب اسمه') : '';
+
+const some = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : `${num(n)} ${n % 100 >= 3 && n % 100 <= 10 ? few : many}`;
+const shots = n => some(n, 'شوط واحد', 'شوطان', 'أشواط', 'شوطًا');
+const verb = (v, n) => v + (n > 2 ? 'ت' : '');   // بقي شوطان، بقيت ٣ أشواط
+const span = ms => {
+  const m = Math.floor(ms / 6e4), hr = Math.floor(m / 60), d = Math.floor(hr / 24);
+  return m < 1 ? 'أقل من دقيقة' : m < 60 ? some(m, 'دقيقة', 'دقيقتين', 'دقائق', 'دقيقة') : hr < 24 ? some(hr, 'ساعة', 'ساعتين', 'ساعات', 'ساعة') : some(d, 'يوم', 'يومين', 'أيام', 'يومًا');
+};
+const ago = t => t && Date.now() >= t ? `قبل ${span(Date.now() - t)}` : '';
+const clock = t => { const d = new Date(t), hr = d.getHours(); return `${num(hr % 12 || 12)}:${num(String(d.getMinutes()).padStart(2, '0'))} ${hr < 12 ? 'ص' : 'م'}`; };
 
 /* ---------- الرسوم ---------- */
 // منظر من فوق: الحِجر أعلى، والحجر الأسود أسفل اليمين، والطواف عكس عقارب الساعة.
-function kaabaRings(done) {
+// done = -1: رسم للتوضيح بلا عدّ. small: بلا كتابة، لشاشة العدّ
+function kaabaRings(done, small) {
   const R = 7, rings = [];
   for (let i = 0; i < R; i++) {
     const r = 74 + i * 11, a = Math.PI / 4, g = 5 / r;
     const p = t => `${(170 + r * Math.cos(t)).toFixed(1)} ${(170 + r * Math.sin(t)).toFixed(1)}`;
     rings.push(`<path class="r${i}${i === done ? ' pulse' : ''}" d="M${p(a - g)}A${r} ${r} 0 1 0 ${p(a + g)}" fill="none" stroke-width="7" stroke-linecap="round" stroke="${i <= done ? `var(--l${i})` : 'var(--line)'}"/>`);
   }
-  return `<svg class="fig" viewBox="0 0 340 340" role="img" aria-label="الكعبة من فوق، أتممت ${num(done)} من ${num(R)} أشواط">
+  return `<svg class="fig" viewBox="${small ? '24 24 292 292' : '0 0 340 340'}" role="img" aria-label="الكعبة من فوق، والطواف من الحجر الأسود عكس عقارب الساعة${done < 0 ? '' : `، أتممت ${num(done)} من ${num(R)}`}">
   ${rings.join('')}
   <path d="M144 131A26 24 0 01196 131" fill="var(--field)"/><path d="M144 131A26 24 0 01196 131" fill="none" stroke="#b98a6c" stroke-width="4"/>
-  <text x="170" y="128" font-family="Readex,Tahoma" font-size="11" fill="var(--ink)" text-anchor="middle">الحِجر</text>
+  ${small ? '' : `<text x="170" y="128" font-family="Readex,Tahoma" font-size="11" fill="var(--ink)" text-anchor="middle">الحِجر</text>`}
   <rect x="142" y="142" width="56" height="56" rx="2" fill="#17171c"/><path d="M142 142h56v56h-56z" fill="none" stroke="#eeb04e" stroke-width="3"/>
   <rect x="195" y="172" width="6" height="14" fill="#eeb04e"/><circle cx="198" cy="198" r="6.5" fill="#fff" stroke="#17171c" stroke-width="4"/>
-  <path d="M206 206L292 292" stroke="var(--ink)" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
-  <g font-family="Readex,Tahoma" font-size="13" fill="var(--ink)" text-anchor="middle"><text x="296" y="312">الحجر الأسود</text><text x="296" y="329" fill="var(--soft)">من هنا تبدأ</text></g>
+  ${small ? '' : `<path d="M206 206L292 292" stroke="var(--ink)" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <g font-family="Readex,Tahoma" font-size="13" fill="var(--ink)" text-anchor="middle"><text x="296" y="312">الحجر الأسود</text><text x="296" y="329" fill="var(--soft)">من هنا تبدأ</text></g>`}
   </svg>`;
 }
 function saiLanes(done) {
@@ -551,33 +607,44 @@ function saiLanes(done) {
     return `<g class="r${i}${i === done ? ' pulse' : ''}" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M42 ${y}H298"/><path d="${head}" stroke-width="4"/></g>`;
   }).join('');
   const hill = x => `<path d="M${x - 40} 184C${x - 36} 160 ${x - 30} 150 ${x - 22} 146C${x - 16} 132 ${x - 8} 124 ${x} 126C${x + 9} 122 ${x + 16} 136 ${x + 21} 148C${x + 30} 152 ${x + 37} 166 ${x + 40} 184Z" fill="#c99a7b"/><path d="M${x} 126C${x + 9} 122 ${x + 16} 136 ${x + 21} 148C${x + 30} 152 ${x + 37} 166 ${x + 40} 184H${x + 12}C${x + 14} 166 ${x + 2} 152 ${x} 126Z" fill="#9c6d52"/>`;
-  return `<svg class="fig" viewBox="0 0 340 212" role="img" aria-label="المسعى، أتممت ${num(done)} من ٧ أشواط">${hill(300)}${hill(40)}${rows}
+  return `<svg class="fig" viewBox="0 0 340 212" role="img" aria-label="المسعى بين الصفا والمروة${done < 0 ? '' : `، أتممت ${num(done)} من ٧`}">${hill(300)}${hill(40)}${rows}
   <g font-family="Readex,Tahoma" font-size="15" font-weight="600" fill="var(--ink)" text-anchor="middle"><text x="300" y="205">الصفا</text><text x="40" y="205">المروة</text></g></svg>`;
 }
 /* ---------- أجزاء مشتركة ---------- */
 const forWhom = () => S.proxy ? ` نِيَابَةً عَنْ ${esc(S.name.trim() || 'فُلَان')}` : '';
-const niyya = (s, title) => `<div class="nia"><div><span>${title}</span><button data-do="copy">نسخ</button></div><p>${s.say.replace('<span class="for"></span>', forWhom)}</p></div>${s.note}${s.rak}`;
+const niyya = (s, title, extra = '') => `<div class="nia"><div><span>${title}</span><button data-do="copy">نسخ</button></div><p>${s.say.replace('<span class="for"></span>', forWhom)}</p></div>${extra}${s.note}${s.rak}`;
 const bar = (t, more = '') => `<div class="bar"><div class="wrap"><a class="btn" href="#" aria-label="الرئيسية">${I.home}</a><b>${t}</b>${more}<button data-do="settings" aria-label="الإعدادات">${I.set}</button></div></div>`;
 function duaBody(lines, key) {
   return lines.map((l, i) => {
     if (l.h) return `<p class="how">${l.h}</p>`;
     const id = `${key}-${i}`, c = Math.min(S.reps[id] || 0, l.n || 0);
-    return `<p class="dua">${l.d}</p>` + (l.n ? `<div class="rep"><button class="hit" id="r-${id}" data-do="rep" data-id="${id}" data-n="${l.n}" ${c >= l.n ? 'disabled' : ''}><u style="width:${c / l.n * 100}%"></u><span>${c >= l.n ? 'اكتمل' : 'عُدّ'}</span><span>${num(c)} من ${num(l.n)}</span></button><button data-do="rep0" data-id="${id}" aria-label="تصفير العدّاد">${I.undo}</button></div>` : '');
+    return `<p class="dua">${l.d}</p>` + (l.n ? `<div class="rep"><button class="hit" id="r-${id}" data-do="rep" data-id="${id}" data-n="${l.n}" ${c >= l.n ? 'disabled' : ''}><u style="width:${c / l.n * 100}%"></u><span>${c >= l.n ? 'اكتمل' : 'عُدّ'}</span><span>${num(c)} من ${num(l.n)}</span></button><button data-do="unrep" data-id="${id}" data-n="${l.n}" ${c ? '' : 'disabled'} aria-label="${c >= l.n ? 'إعادة العدّ من الصفر' : 'تراجع واحدة'}">${I.undo}</button></div>` : '');
   }).join('');
 }
 function duaPager(list, key, now) {
-  const i = peek ?? Math.min(now ?? 0, 6);
-  return `<div class="duas"><div class="pick"><button data-do="peek" data-i="${i - 1}" id="pk-a" ${i ? '' : 'disabled'} aria-label="الدعاء السابق">${I.back}</button><b><em style="--c:var(--l${i})">دعاء الشوط ${ORD[i]}</em>${now === i ? '<small>شوطك الحالي</small>' : ''}</b><button data-do="peek" data-i="${i + 1}" id="pk-b" ${i < 6 ? '' : 'disabled'} aria-label="الدعاء التالي">${I.fwd}</button></div>${duaBody(list[i], key + i)}</div>`;
+  const mine = now === undefined ? null : Math.min(now, 6), i = peek ?? mine ?? 0;
+  return `<div class="duas"><div class="pick"><button data-do="peek" data-i="${i - 1}" id="pk-a" ${i ? '' : 'disabled'} aria-label="الدعاء السابق">${I.back}</button><b><em style="--c:var(--l${i})">دعاء الشوط ${ORD[i]}</em>${mine === null ? '' : mine === i ? (now < 7 ? '<small>شوطك الحالي</small>' : '') : `<small>ليس شوطك الحالي</small><button class="mine" data-do="peek" data-i="${mine}">ارجع إلى دعاء الشوط ${ORD[mine]}</button>`}</b><button data-do="peek" data-i="${i + 1}" id="pk-b" ${i < 6 ? '' : 'disabled'} aria-label="الدعاء التالي">${I.fwd}</button></div>${duaBody(list[i], key + i)}</div>`;
 }
-function lapCounter(s) {
-  const n = S.laps[s.id] || 0, sai = s.kind === 'sai', end = n >= 7, held = Date.now() < holdUntil;
-  const where = end ? (sai ? 'أتممت السعي عند المروة' : 'أتممت سبعة أشواط') : `الشوط ${ORD[n]}`;
-  const sub = end ? '' : sai ? (n % 2 ? 'من المروة إلى الصفا' : 'من الصفا إلى المروة') : (n ? 'واصل حتى تحاذي الحجر الأسود' : 'ابدأ من محاذاة الحجر الأسود');
-  const label = end ? 'اكتملت الأشواط السبعة' : held ? `سُجّل الشوط ${ORD[n - 1]}` : sai ? `وصلتُ ${n % 2 ? 'الصفا' : 'المروة'}: أتممت الشوط ${ORD[n]}` : `أتممت الشوط ${ORD[n]}`;
-  return `<div class="count">${sai ? saiLanes(n) : kaabaRings(n)}<output aria-live="polite">${where}</output><p class="soft">${sub}</p>
-  <ol class="strip" aria-hidden="true">${ORD.map((_, i) => `<li style="--c:var(--l${i})" class="${i < n ? 'ok' : i === n ? 'now' : ''}">${i < n ? I.ok : num(i + 1)}</li>`).join('')}</ol>
-  <button class="big lap" style="--c:var(--l${Math.min(n, 6)})" id="lap" data-do="lap" ${end || held ? 'disabled' : ''}>${label}</button>
-  <div class="two"><button data-do="unlap" id="unlap" ${n ? '' : 'disabled'}>تراجع شوطًا</button><button data-do="lap0" ${n ? '' : 'disabled'}>إعادة العدّ</button></div></div>`;
+const dock = html => `<nav class="foot"><div class="wrap">${html}</div></nav>`;
+const strip = n => `<ol class="strip" aria-hidden="true">${ORD.map((_, i) => `<li style="--c:var(--l${i})" class="${i < n ? 'ok' : i === n ? 'now' : ''}">${i < n ? I.ok : num(i + 1)}</li>`).join('')}</ol>`;
+const target = n => n % 2 ? 'الصفا' : 'المروة';   // السعي: الشوط الأول ينتهي بالمروة، والثاني بالصفا، وهكذا
+const way = n => `<div class="way" role="img" aria-label="من ${target(n + 1)} إلى ${target(n)}" style="--c:var(--l${n})"><span class="${n % 2 ? 'to' : ''}">الصفا</span>${`<svg viewBox="0 0 100 26" fill="none" stroke="var(--l${n})" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${n % 2 ? 'M4 13H94M84 4l10 9-10 9' : 'M96 13H6M16 4L6 13l10 9'}"/></svg>`}<span class="${n % 2 ? '' : 'to'}">المروة</span></div>`;
+const fixButton = '<button class="wide" data-do="fix">أوقات الأشواط وتصحيح العدّ</button>';
+const agoText = s => { const n = done(s.id), t = ago(lastTime(s.id)); return n ? `سُجّل ${ORD[n - 1]} ${t}` : `بدأت ${t}`; };
+// الشوط الجاري في أعلى الصفحة، ودعاؤه تحته، وزر التسجيل ثابت في الأسفل
+function lapNow(s, n) {
+  const sai = s.kind === 'sai';
+  if (n >= 7) {
+    const t = times(s.id);
+    return `<div class="count">${sai ? saiLanes(7) : kaabaRings(7)}<h1 class="lapname">${sai ? 'أتممت السعي عند المروة' : 'أتممت سبعة أشواط'}</h1>${t[0] && t[7] ? `<p class="soft">من ${clock(t[0])} إلى ${clock(t[7])}</p>` : ''}${strip(7)}</div>`;
+  }
+  return `<div class="lapnow">${sai ? '' : kaabaRings(n, true)}<div style="flex:1"><h1>الشوط ${ORD[n]}</h1>${sai ? way(n) : '<p>واصل حتى تحاذي الحجر الأسود</p>'}</div></div>${strip(n)}`;
+}
+function lapDock(s, n) {
+  const sai = s.kind === 'sai';
+  if (!began(s)) return dock(`<div class="row"><button class="main" id="begin" data-do="begin">${sai ? 'أنا على الصفا: ابدأ السعي' : `أنا عند الحجر الأسود: ابدأ ${s.t}`}</button></div>`);
+  return dock(`<div class="say2"><b>الشوط ${num(n + 1)} من ${num(7)}</b><span id="ago">${agoText(s)}</span></div>
+  <button class="hold1" id="lap" data-do="lap" data-hold style="--c:var(--l${n})"><u></u><b>${sai ? `وصلتُ ${target(n)}` : `أتممت الشوط ${ORD[n]}`}</b><small>${sai ? `اضغط مطوّلًا لتسجيل الشوط ${ORD[n]}` : 'اضغط مطوّلًا حين تحاذي الحجر الأسود'}</small></button>`);
 }
 
 /* ---------- الصفحات ---------- */
@@ -596,45 +663,86 @@ function savedBox() {
 }
 // لا تكشف المتصفحات التصفح الخاص للصفحات، لكن كل نافذة خاصة جديدة تبدأ فارغة كأنها أول فتح، فننبّه في أول فتح فقط
 const privateNote = () => first && canSave && !standalone() ? `<div class="saved" id="private">${I.warn}<div>إن كنت تتصفح في وضع التصفح الخاص (المتخفي) فسيُمحى تقدّمك عند إغلاقه. افتح الدليل في نافذة عادية.</div></div>` : '';
+// ما يجب ألّا يُنسى بين الإحرام وآخر الأعمال
+function state() {
+  if (!active() || S.step <= at('talbiya')) return '';
+  return `<a class="state" href="#ihram">${I.warn}<span>${S.step <= at('taqsir') ? '<b>أنت مُحرِم</b> إلى أن تحلق أو تقصّر بعد السعي. راجع ما يحرم عليك.' : '<b>بقي طواف النساء وصلاته.</b> لا يحلّ الاستمتاع بين الزوجين إلا بعدهما.'}</span></a>`;
+}
+const stale = () => active() && S.at && Date.now() - S.at > 864e5 ? `<div class="saved">${I.warn}<div><b>آخر تسجيل ${ago(S.at)}</b><small>إن كانت هذه عمرة جديدة فابدأها من الصفر حتى لا تختلط بأشواط العمرة السابقة.</small><button data-do="renew">ابدأ عمرة جديدة</button></div></div>` : '';
+const path = () => `<ol class="path">${STEPS.map((x, i) => {
+  const past = S.on && (S.end || i < S.step), now = active() && i === S.step, part = past && short(x);
+  return `<li class="${part ? 'short' : past ? 'ok' : now ? 'now' : ''}"${now ? ' aria-current="step"' : ''}><a href="#umra-run" data-do="jump" data-i="${i}"><i>${past && !part ? I.ok : num(i + 1)}</i><span><b>${x.t}</b><span>${part ? `العدّاد: ${num(done(x.id))} من ${num(7)}` : now ? 'أنت هنا الآن' : past ? 'تمّ' : x.w}</span></span></a></li>`;
+}).join('')}</ol>`;
 function home() {
-  const s = STEPS[S.step], n = S.laps[s.id] || 0;
-  const go = S.on && !S.end ? `تابع عمرتك: ${s.t}${s.kind === 'tawaf' || s.kind === 'sai' ? (n >= 7 ? '' : `، الشوط ${ORD[n]}`) : ''}` : 'ابدأ العمرة';
+  const go = active() ? `تابع عمرتك: ${where()}` : S.end ? 'ابدأ عمرة جديدة' : 'ابدأ العمرة';
   return `<div class="hero">${PART.hero}<div class="say"><h1>نُسُكي</h1><p>دليلك في العمرة المفردة، خطوةً بخطوة</p></div></div>
-  <main class="wrap"><div class="start"><a class="btn" href="#umra-run" data-do="go">${go}</a></div>${savedBox()}${privateNote()}
-  <section><h2>أعمال العمرة المفردة</h2><ol class="path">${STEPS.map((x, i) => `<li class="${S.on && (i < S.step || S.end) ? 'ok' : S.on && i === S.step ? 'now' : ''}"><a href="#umra-run" data-do="jump" data-i="${i}"><i>${num(i + 1)}</i><span><b>${x.t}</b><span>${x.w}</span></span></a></li>`).join('')}</ol></section>
+  <main class="wrap"><div class="start"><a class="btn" href="#umra-run" data-do="go">${go}</a></div>${state()}${stale()}${savedBox()}${privateNote()}
+  <section><h2>أعمال العمرة المفردة</h2>${path()}</section>
   <section><h2>أدعية وعدّادات</h2><div class="tools"><a href="#tawaf-duas"><b>أدعية الطواف</b><span>لكل شوط دعاء</span></a><a href="#sai-duas"><b>أدعية السعي</b><span>مع عدّاد التكرار</span></a><a href="#tasbih"><b>تسبيح الزهراء (ع)</b><span>٣٤ ثم ٣٣ ثم ٣٣</span></a><a href="#adab"><b>آداب ومستحبات</b><span>دخول مكة والمسجد</span></a><a href="#ihram" class="all"><b>ما يحرم على المُحرِم</b><span>قائمة مختصرة للرجال والنساء</span></a></div></section></main>
   ${PART.fadl}${PART.foot}`;
 }
+function finished() {
+  const left = STEPS.filter(short);
+  return `${bar('العمرة المفردة')}<main class="wrap page done">${kaabaRings(7).replace('class="fig"', 'width="230" height="230"')}<h1>تمّت أعمال العمرة المفردة</h1><p class="note">عمرة متقبّلة، وذنب مغفور، وسعي مشكور.</p>
+  <ol class="log">${STEPS.filter(isLap).map(x => { const n = done(x.id), t = times(x.id); return `<li style="--c:var(--l${short(x) ? 4 : 1})"><i>${x.t}</i><span>${n ? `${num(n)} من ${num(7)}` : 'دون العدّاد'}${n >= 7 && t[0] && t[7] ? `، في ${span(t[7] - t[0])}` : ''}</span></li>`; }).join('')}</ol>
+  ${left.length ? `<p class="note">لم يكتمل العدّاد في ${left.map(x => x.t).join(' و')}. إن لم تكن متيقّنًا من العدد فاسأل مرشد حملتك.</p>` : ''}
+  <div class="two"><button data-do="prev">رجوع</button><button class="main" data-do="renew">بدء عمرة جديدة</button></div></main>`;
+}
+// مرحلة تُقرأ ولا تغيّر موضعك المسجّل
+function reading(i) {
+  const s = STEPS[i], sai = s.kind === 'sai', square = (k, icon, label) => `<button class="sq" data-do="jump" data-i="${k}" ${STEPS[k] ? '' : 'disabled'} aria-label="${label}">${icon}</button>`;
+  const main = active() ? `<button class="main" data-do="mine">ارجع إلى مرحلتك</button>` : S.end ? '<button class="main" data-do="mine">رجوع</button>' : `<button class="main" data-do="here">${i ? 'ابدأ من هذه المرحلة' : 'ابدأ العمرة'}</button>`;
+  return `${bar('العمرة المفردة', listButton)}<main class="wrap page"><div class="saved">${I.eye}<div><b>تتصفّح للقراءة فقط</b>${active() ? `<small>مرحلتك المسجّلة: ${where()}</small><button data-do="here">أنا الآن في هذه المرحلة</button>` : S.end ? '' : '<small>لم تبدأ العمرة بعد.</small>'}</div></div>
+  <h1>${s.t}</h1><p class="soft">المرحلة ${num(i + 1)} من ${num(STEPS.length)}. ${s.w}</p>${niyya(s, s.kind === 'talbiya' ? 'التلبية' : 'النية')}
+  ${isLap(s) ? `<div class="count">${sai ? saiLanes(-1) : kaabaRings(-1)}</div>${sai ? duaPager(SAI_DUAS, 's') : duaPager(TAWAF_DUAS, 't')}` : ''}</main>
+  ${dock(`<div class="row">${square(i - 1, I.back, 'المرحلة السابقة')}${main}${square(i + 1, I.fwd, 'المرحلة التالية')}</div>`)}`;
+}
+const listButton = `<button data-do="steps" aria-label="كل المراحل">${I.list}</button>`;
 function run() {
-  const i = S.step, s = STEPS[i];
-  if (S.end) return `${bar('العمرة المفردة')}<main class="wrap page done">${kaabaRings(7).replace('class="fig"', 'width="230" height="230"')}<h1>تمّت أعمال العمرة المفردة</h1><p class="note">عمرة متقبّلة، وذنب مغفور، وسعي مشكور.</p><div class="two"><button data-do="prev">رجوع</button><button class="main" data-do="restart">بدء عمرة جديدة</button></div></main>`;
-  const lap = s.kind === 'tawaf' || s.kind === 'sai', n = S.laps[s.id] || 0, wait = lap && n < 7;
-  let body = '';
-  if (s.kind === 'talbiya') body = `${niyya(s, 'التلبية')}<div class="count"><output aria-live="polite">${num(S.talbiya)}</output><button class="big" id="tl" data-do="tl">لبّيك</button><div class="two"><button data-do="untl" ${S.talbiya ? '' : 'disabled'}>تراجع</button><button data-do="tl0" ${S.talbiya ? '' : 'disabled'}>تصفير</button></div></div>`;
-  else body = niyya(s, 'النية');
-  if (lap) body += lapCounter(s) + (s.kind === 'sai' ? duaPager(SAI_DUAS, 's', n) : duaPager(TAWAF_DUAS, 't', n));
-  return `${bar('العمرة المفردة', `<button data-do="steps" aria-label="كل المراحل">${I.list}</button>`)}<main class="wrap page"><div class="seg" aria-hidden="true">${STEPS.map((_, k) => `<i class="${k < i ? 'ok' : k === i ? 'now' : ''}"></i>`).join('')}</div>
-  <h1>${s.t}</h1><p class="soft">المرحلة ${num(i + 1)} من ${num(STEPS.length)}. ${s.w}</p>${body}</main>
-  <nav class="foot"><div class="wrap"><button data-do="prev" ${i ? '' : 'disabled'}>السابق</button><button class="main${wait ? ' wait' : ''}" data-do="next">${i < STEPS.length - 1 ? 'التالي: ' + STEPS[i + 1].t : 'إتمام العمرة'}</button></div></nav>`;
+  if (S.end && view === null) return finished();
+  const i = view ?? S.step;
+  if (!active() || i !== S.step) return reading(i);
+  const s = STEPS[i], to = STEPS[i + 1], lap = isLap(s), n = done(s.id), sai = s.kind === 'sai';
+  const next = `<button class="main" data-do="next">${to ? 'التالي: ' + to.t : 'إتمام العمرة'}</button>`;
+  const skip = lap && n < 7 ? `<button class="wide" data-do="next">لم أستعمل العدّاد: انتقل إلى ${to.t}</button>` : '';
+  if (lap && began(s)) {
+    const open = $('#about') && $('#about').open;
+    return `${bar(s.t, listButton)}<main class="wrap page">${lapNow(s, n)}${fixButton}${sai ? duaPager(SAI_DUAS, 's', n) : duaPager(TAWAF_DUAS, 't', n)}
+    <details class="more" id="about"${open ? ' open' : ''}><summary>النية والتعليمات</summary>${niyya(s, 'النية')}${state()}</details>${skip}</main>
+    ${n < 7 ? lapDock(s, n) : dock(`<div class="row">${next}</div>`)}`;
+  }
+  let body = niyya(s, s.kind === 'talbiya' ? 'التلبية' : 'النية', i ? '' : `<button class="wide" data-do="settings">هذه العمرة عن ${whose() || 'نفسي'} (تغيير)</button>`);
+  if (s.kind === 'talbiya') body += `<div class="count"><output aria-live="polite">${num(S.talbiya)}</output><button class="big" id="tl" data-do="tl">لبّيك</button><div class="two"><button data-do="untl" ${S.talbiya ? '' : 'disabled'}>تراجع</button><button data-do="tl0" ${S.talbiya ? '' : 'disabled'}>تصفير</button></div></div>`;
+  if (lap) body += `<div class="count">${sai ? saiLanes(0) : kaabaRings(0)}</div>${skip}`;
+  return `${bar('العمرة المفردة', listButton)}<main class="wrap page"><div class="seg" aria-hidden="true">${STEPS.map((_, k) => `<i class="${k < i ? 'ok' : k === i ? 'now' : ''}"></i>`).join('')}</div>
+  <h1>${s.t}</h1><p class="soft">المرحلة ${num(i + 1)} من ${num(STEPS.length)}. ${s.w}</p>${state()}${body}</main>
+  ${lap ? lapDock(s, n) : dock(`<div class="row"><button data-do="prev" ${i ? '' : 'disabled'}>السابق</button>${next}</div>`)}`;
 }
 function tasbih() {
   let n = S.tasbih, k = 0;
   while (k < 3 && n >= TASBIH[k][1]) { n -= TASBIH[k][1]; k++; }
   const end = k === 3;
   return `${bar('تسبيح الزهراء (ع)')}<main class="wrap page"><div class="count">${`<svg class="fig" viewBox="0 0 340 250" role="img" aria-label="${num(S.tasbih)} من ١٠٠">${Array.from({ length: 100 }, (_, i) => { const a = -Math.PI / 2 - i / 100 * 2 * Math.PI, g = i < 34 ? 0 : i < 67 ? 1 : 2; return `<circle cx="${(170 + 112 * Math.cos(a)).toFixed(1)}" cy="${(125 + 112 * Math.sin(a)).toFixed(1)}" r="${i === 33 || i === 66 || i === 99 ? 5 : 3}" fill="${i < S.tasbih ? ['var(--deep)', 'var(--gold)', 'var(--mark)'][g] : 'var(--line)'}"/>`; }).join('')}<text x="170" y="118" text-anchor="middle" font-family="Amiri,serif" font-size="32" font-weight="700" fill="var(--ink)">${end ? 'تمّ التسبيح' : TASBIH[k][0]}</text><text x="170" y="156" text-anchor="middle" font-family="Readex,Tahoma" font-size="17" fill="var(--soft)">${end ? num(100) : `${num(n)} من ${num(TASBIH[k][1])}`}</text></svg>`}
-  <button class="big" id="tb" data-do="tb" ${end ? 'disabled' : ''}>${end ? 'اكتمل' : 'سبّح'}</button><div class="two"><button data-do="untb" ${S.tasbih ? '' : 'disabled'}>تراجع</button><button data-do="tb0" ${S.tasbih ? '' : 'disabled'}>إعادة</button></div></div></main>`;
+  <button class="big" id="tb" data-do="tb" ${end ? 'disabled' : ''}>${end ? 'اكتمل' : 'سبّح'}</button><div class="two"><button data-do="untb" ${S.tasbih ? '' : 'disabled'}>تراجع</button><button data-do="tb0" ${S.tasbih ? '' : 'disabled'}>إعادة</button></div></div></main>${mineDock()}`;
 }
-const adab = () => `${bar('آداب ومستحبات')}<main class="wrap page">${PART.adab}</main>`;
-const ihram = () => `${bar('ما يحرم على المُحرِم')}<main class="wrap page">${PART.ihram}</main>`;
-const PAGES = { ihram, 'umra-run': run, 'tawaf-duas': () => `${bar('أدعية الطواف')}<main class="wrap page">${duaPager(TAWAF_DUAS, 't')}</main>`, 'sai-duas': () => `${bar('أدعية السعي')}<main class="wrap page">${duaPager(SAI_DUAS, 's')}</main>`, tasbih, adab };
+// من أي صفحة جانبية: زر واحد يعيدك إلى مرحلتك
+const mineDock = () => active() ? dock(`<div class="row"><a class="btn main" href="#umra-run" data-do="mine">ارجع إلى مرحلتك: ${where()}</a></div>`) : '';
+const side = (t, body) => `${bar(t)}<main class="wrap page">${body}</main>${mineDock()}`;
+const PAGES = { 'umra-run': run, ihram: () => side('ما يحرم على المُحرِم', PART.ihram), adab: () => side('آداب ومستحبات', PART.adab), 'tawaf-duas': () => side('أدعية الطواف', duaPager(TAWAF_DUAS, 't')), 'sai-duas': () => side('أدعية السعي', duaPager(SAI_DUAS, 's')), tasbih };
 
 /* ---------- العرض ---------- */
+const root = document.documentElement;
+const fit = () => { const f = $('.foot'); root.style.setProperty('--dock', `${f ? f.offsetHeight : 0}px`); };
+addEventListener('resize', fit);
 function draw(top) {
   const keep = document.activeElement && document.activeElement.id, y = scrollY;
+  root.style.setProperty('--fs', S.fs);
+  root.dataset.theme = ['', 'light', 'dark'][S.theme] || '';
   app.innerHTML = (PAGES[route] || home)();
+  fit();
+  if (top) deaf(450);
   scrollTo(0, top ? 0 : y);
   if (!top && keep && document.getElementById(keep)) document.getElementById(keep).focus({ preventScroll: true });
-  document.documentElement.style.setProperty('--fs', S.fs);
   if (!document.hidden) keepPlace();
   awake();
 }
@@ -643,8 +751,9 @@ const go = () => { route = location.hash.slice(1).split('~')[0]; peek = null; ca
 function start() {
   const last = place;
   if (!location.hash && PAGES[last.at]) try { history.replaceState(null, '', '#' + last.at); } catch { /* يبدأ من الغلاف */ }
+  if (STEPS[last.view]) view = last.view;
   go();
-  if (last.at !== route) return;
+  if (last.at !== route) { if (view !== null) { view = null; draw(true); } return; }
   if (last.peek in ORD) { peek = last.peek; draw(); }
   // يتغيّر طول الصفحة حين تجهز الخطوط، فنعيد ضبط الموضع بعدها ما لم يلمس القارئ الصفحة
   const there = () => scrollTo(0, last.y || 0);
@@ -660,73 +769,189 @@ addEventListener('scroll', () => { clearTimeout(scrolled); scrolled = setTimeout
 function sync() {
   const now = canSave ? Object.assign(fresh(), stored(KEY)) : S;
   if (now.rev <= S.rev) return;
-  S = now; peek = null; holdUntil = 0; draw();
+  S = now; peek = null; if (sheet.open) sheet.close(); draw();
 }
 addEventListener('storage', e => { if (e.key === KEY) sync(); });
 addEventListener('pageshow', sync);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
 const buzz = ms => { if (navigator.vibrate) navigator.vibrate(ms); };
 
-// إبقاء الشاشة مضاءة أثناء الأعمال
-let lock = null;
+// إبقاء الشاشة مضاءة أثناء عدّ الأشواط فقط، وتُترك لتنطفئ إن لم تُلمس ٢٠ دقيقة حفظًا للبطارية
+let lock = null, asking = false, touchedAt = Date.now();
 async function awake() {
-  const want = route === 'umra-run' && !document.hidden;
   if (!('wakeLock' in navigator)) return;
+  const s = cur(), want = route === 'umra-run' && view === null && active() && isLap(s) && began(s) && done(s.id) < 7 && !document.hidden && Date.now() - touchedAt < 12e5;
   if (!want && lock) { const l = lock; lock = null; l.release().catch(() => {}); }
-  if (want && !lock) { try { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); } catch { lock = null; } }
+  if (want && !lock && !asking) { asking = true; try { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); } catch { lock = null; } asking = false; }
 }
 document.addEventListener('visibilitychange', awake);
+addEventListener('pointerdown', () => { touchedAt = Date.now(); if (!lock) awake(); }, { passive: true });
+setInterval(() => { const el = $('#ago'); if (el && !document.hidden) el.textContent = agoText(cur()); awake(); }, 15000);
 
-function openSheet(html) { sheet.innerHTML = html; if (!sheet.open) sheet.showModal(); }
+/* ---------- الوقاية من الخطأ ---------- */
+// بعد كل انتقال أو نافذة: تُهمل اللمسات لحظة، فلا تقع الضغطة المزدوجة على زر جديد لم يُقرأ
+let deafUntil = 0, answer = null, undone = null, toastEnd = 0, flashEnd = 0;
+function deaf(ms) { deafUntil = Math.max(deafUntil, performance.now() + ms); }
+const isDeaf = () => performance.now() < deafUntil;
+document.addEventListener('click', e => { if (isDeaf()) { e.preventDefault(); e.stopPropagation(); } }, true);
+
+const PROGRESS = ['step', 'on', 'end', 'laps', 'times', 'at', 'talbiya', 'reps', 'tasbih'];
+const shot = () => JSON.parse(JSON.stringify(Object.fromEntries(PROGRESS.map(k => [k, S[k]]))));
+const hasProgress = o => o.on || o.talbiya || o.tasbih || Object.values(o.reps).some(Boolean);
+function wipe() { const was = shot(); Object.assign(S, Object.fromEntries(PROGRESS.map(k => [k, fresh()[k]]))); if (hasProgress(was)) S.old = was; peek = view = null; return was; }
+
+// سؤال قبل ما يغيّر العدّ أو المرحلة. الجواب الآمن في الأسفل حيث الإبهام
+function ask({ t, p, yes, no, risk }, then) {
+  answer = then;
+  openSheet(`<h2>${t}</h2><p class="sheetp">${p}</p><div class="ask"><button data-do="yes" class="${risk ? 'risk' : 'main'}">${yes}</button><button data-do="close" id="safe" class="${risk ? 'main' : ''}">${no}</button></div>`);
+  $('#safe').focus();
+  return 'stay';
+}
+function toast(text, was) {
+  const el = $('#toast'); undone = was || null;
+  el.innerHTML = `<span>${text}</span>${was ? '<button data-do="undo">تراجع</button>' : ''}`; el.className = 'on';
+  clearTimeout(toastEnd); toastEnd = setTimeout(() => { el.className = ''; }, was ? 10000 : 6000);
+}
+// تأكيد يملأ الشاشة: يُرى بنظرة في الزحام، ويحجب اللمس حتى يختفي
+function flash(s, n) {
+  const el = $('#flash'), to = STEPS[S.step + 1], left = 7 - n, ms = left ? 1700 : 2600;
+  el.style.setProperty('--c', `var(--l${n - 1})`);
+  el.innerHTML = `<div>${I.ok}<b>${left ? `أتممت الشوط ${ORD[n - 1]}` : `اكتمل ${s.t}`}</b><p>${left ? `${verb('بقي', left)} ${shots(left)}${s.kind === 'sai' ? `<br>تتجه الآن إلى ${target(n)}` : ''}` : `سبعة أشواط تامّة<br>التالي: ${to.t}`}</p></div>`;
+  el.className = 'on'; deaf(ms); clearTimeout(flashEnd); flashEnd = setTimeout(() => { el.className = ''; }, ms);
+}
+const LEAST = { tawaf: 6e4, sai: 12e4 };   // لا يتمّ شوط في أقل من هذا عادةً، فنسأل قبل احتسابه
+function count() {
+  const s = cur(), was = shot(), n = done(s.id) + 1, t = times(s.id).slice(0, n);
+  if (n > 7) return 0;
+  t[n] = S.at = Date.now(); S.times[s.id] = t; S.laps[s.id] = n; peek = null;
+  buzz(n === 7 ? [400, 120, 400] : Array(n).fill([80, 130]).flat());   // يهتز بعدد الشوط
+  toast(`سُجّل الشوط ${ORD[n - 1]}`, was); flash(s, n);
+  return 'top';
+}
+// الضغط المطوّل يسجّل الشوط، واللمسة القصيرة تسأل، فلا تُحتسب لمسة عابرة من يد أو جيب
+let hold = null;
+const letGo = () => { if (hold) { clearTimeout(hold.timer); hold.b.classList.remove('on'); hold = null; } };
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest('[data-hold]'); if (!b || isDeaf() || e.button) return;
+  letGo(); b.classList.add('on');
+  hold = { b, id: e.pointerId, x: e.clientX, y: e.clientY, timer: setTimeout(() => { letGo(); act(b, true); }, 700) };
+});
+document.addEventListener('pointermove', e => { if (hold && e.pointerId === hold.id && Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > 70) letGo(); });
+document.addEventListener('pointerup', e => { if (hold && e.pointerId === hold.id) { const { b } = hold; letGo(); act(b); } else if (e.target.closest('[data-hold]')) deaf(300); });
+document.addEventListener('pointercancel', letGo);
+document.addEventListener('visibilitychange', letGo);   // مكالمة أو قفل الشاشة أثناء الضغط
+document.addEventListener('contextmenu', e => { if (e.target.closest('[data-hold]')) e.preventDefault(); });
+
+// quick: إعادة رسم نافذة مفتوحة بعد اختيار عادي، فلا حاجة إلى مهلة
+function openSheet(html, quick) {
+  const was = sheet.open; sheet.innerHTML = html;
+  if (!was) sheet.showModal();
+  if (!was || !quick) { sheet.scrollTop = 0; deaf(450); }
+}
+// ما سُجّل بأوقاته، ليتذكّر من نسي هل ضغط أم لا
+function fix() {
+  const s = cur(), n = done(s.id), t = times(s.id), row = (c, name, k) => `<li style="--c:${c}"><i>${name}</i><span>${t[k] ? clock(t[k]) : 'بلا وقت'}${k && t[k] && t[k - 1] ? `، في ${span(t[k] - t[k - 1])}` : ''}</span></li>`;
+  openSheet(`<header><h2>تصحيح العدّ</h2><button data-do="close" aria-label="إغلاق">${I.x}</button></header>
+  <p class="sheetp"><b>${n >= 7 ? 'المسجّل سبعة أشواط تامّة.' : `${n ? `المسجّل ${shots(n)}` : 'لم يُسجَّل شوط تامّ'}، وأنت الآن في الشوط ${ORD[n]}.`}</b></p>
+  <ol class="log">${row('var(--soft)', 'البدء', 0)}${ORD.slice(0, n).map((o, i) => row(`var(--l${i})`, `الشوط ${o}`, i + 1)).join('')}</ol>
+  ${s.kind === 'sai' ? '<p class="sheetp soft">للتذكّر: الأشواط ١ و٣ و٥ و٧ تنتهي بالمروة، و٢ و٤ و٦ تنتهي بالصفا.</p>' : ''}
+  <div class="ask">${n < 7 ? `<button data-do="more">نسيت تسجيل شوط: أضف ${ORD[n]}</button>` : ''}${n ? `<button data-do="less">سُجّل بالخطأ: احذف الشوط ${ORD[n - 1]}</button>` : ''}<button data-do="lap0" class="risk">ابدأ العدّ من الصفر</button></div>
+  <p class="sheetp soft">إن بقيت شاكًّا في العدد فاسأل مرشد حملتك، فللشك أحكامه.</p>`);
+}
 const settings = () => openSheet(`<header><h2>الإعدادات</h2><button data-do="close" aria-label="إغلاق">${I.x}</button></header>
   <fieldset><legend>حجم خط الأدعية</legend><div class="opt">${[[.85, 'صغير'], [1, 'عادي'], [1.25, 'كبير'], [1.5, 'أكبر']].map(([v, t]) => `<button data-do="fs" data-v="${v}" aria-pressed="${S.fs === v}" style="padding:4px">${t}</button>`).join('')}</div><p class="dua try">${TALBIYA.slice(0, 44)}</p></fieldset>
+  <fieldset><legend>المظهر</legend><div class="opt">${['حسب الجهاز', 'نهاري', 'ليلي'].map((t, v) => `<button data-do="theme" data-v="${v}" aria-pressed="${S.theme === v}" style="padding:4px">${t}</button>`).join('')}</div><p class="soft" style="font-size:14px;margin-top:6px">النهاري أوضح تحت الشمس.</p></fieldset>
   <fieldset><legend>العمرة عن</legend><div class="opt"><button data-do="who" data-v="" aria-pressed="${!S.proxy}">نفسي</button><button data-do="who" data-v="1" aria-pressed="${S.proxy}">نيابةً عن شخص</button></div>${S.proxy ? `<input type="text" id="who-name" aria-label="اسم المنوب عنه" placeholder="اسم المنوب عنه" maxlength="60" value="${esc(S.name)}">` : ''}</fieldset>
   ${isFile ? '' : `<fieldset><legend>نسخة في ملف واحد</legend><a class="btn" href="index.html" download="Nusuki.html" style="width:100%">تنزيل الملف</a><p class="soft" style="font-size:14px;margin-top:6px">يفتح دون إنترنت، ويمكن إرساله في واتساب كمستند.</p></fieldset>`}
-  <fieldset><legend>البدء من جديد</legend><button data-do="restart" style="width:100%">تصفير العمرة وكل العدّادات</button></fieldset>`);
-const steps = () => openSheet(`<header><h2>المراحل</h2><button data-do="close" aria-label="إغلاق">${I.x}</button></header><ol class="path">${STEPS.map((x, i) => `<li class="${i < S.step ? 'ok' : i === S.step ? 'now' : ''}"><a href="#umra-run" data-do="jump" data-i="${i}"><i>${num(i + 1)}</i><span><b>${x.t}</b><span>${x.w}</span></span></a></li>`).join('')}</ol>`);
+  <fieldset><legend>البدء من جديد</legend><button data-do="restart" style="width:100%">تصفير العمرة وكل العدّادات</button>${S.old ? `<button data-do="restore" style="width:100%;margin-top:10px">استرجاع ما قبل التصفير${S.old.at ? ` (${ago(S.old.at)})` : ''}</button>` : ''}</fieldset>`, true);
+const steps = () => openSheet(`<header><h2>المراحل</h2><button data-do="close" aria-label="إغلاق">${I.x}</button></header><p class="soft">افتح أي مرحلة لقراءتها، ولن يتغيّر موضعك.</p>${path()}`);
 
-// ما يمسح العدّ يحتاج ضغطتين
-function sure(b) {
-  if (b.dataset.sure) return true;
-  const old = b.textContent; b.dataset.sure = 1; b.textContent = 'اضغط مرة أخرى للتأكيد';
-  setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = old; } }, 4000);
-  return false;
-}
-const clear = () => { const { fs, proxy, name, rev } = S; S = Object.assign(fresh(), { fs, proxy, name, rev }); };
-const goStep = i => { S.step = i; S.on = true; S.end = false; peek = null; holdUntil = 0; };
+const goStep = i => { S.step = i; S.on = true; S.end = false; S.at = Date.now(); peek = view = null; };
 
 const DO = {
-  go() { if (S.end) clear(); S.on = true; }, jump(b) { goStep(+b.dataset.i); if (sheet.open) sheet.close(); return route === 'umra-run' ? 'top' : 0; },
-  next() { if (S.step < STEPS.length - 1) goStep(S.step + 1); else { S.on = true; S.end = true; } return 'top'; },
-  prev() { if (S.end) S.end = false; else goStep(Math.max(0, S.step - 1)); return 'top'; },
-  lap() {
-    if (Date.now() < holdUntil) return 0;                       // يمنع احتساب ضغطة مزدوجة شوطين
-    const id = STEPS[S.step].id, n = (S.laps[id] || 0) + 1; if (n > 7) return 0;
-    S.on = true; S.laps[id] = n; peek = null; buzz(n === 7 ? [90, 60, 90, 60, 160] : 70);
-    if (n < 7) { holdUntil = Date.now() + 2500; setTimeout(() => { if (route === 'umra-run') draw(); }, 2550); }
-    return 1;
+  go() { view = null; if (S.end) return DO.renew(); if (!S.on) goStep(0); },
+  jump(b) { const i = +b.dataset.i; view = active() && i === S.step ? null : i; peek = null; if (sheet.open) sheet.close(); return route === 'umra-run' ? 'top' : 0; },
+  mine() { view = peek = null; return route === 'umra-run' ? 'top' : 0; },
+  here() {
+    const i = view ?? 0, s = STEPS[i], move = () => { const was = shot(); goStep(i); if (i || was.on) toast(`مرحلتك الآن: ${s.t}`, was); return 'top'; };
+    if (!active()) return i ? ask({ t: `تبدأ من: ${s.t}؟`, p: 'تُعدّ المراحل التي قبلها تامّة.', yes: 'نعم، ابدأ منها', no: 'لا' }, move) : move();
+    const c = cur(), n = done(c.id);
+    return ask({ t: `تنتقل إلى: ${s.t}؟`, p: `مرحلتك المسجّلة: ${where()}. ${i > S.step ? `${isLap(c) && n < 7 ? `ولم تكتمل أشواطها في العدّاد (${num(n)} من ${num(7)}). ` : ''}وتُعدّ المراحل التي قبل ${s.t} تامّة.` : 'وتبقى أشواطك المسجّلة كما هي.'}`, yes: `نعم، أنا في ${s.t}`, no: `لا، أبقني في ${c.t}`, risk: 1 }, move);
   },
-  unlap() { const id = STEPS[S.step].id; S.laps[id] = Math.max(0, (S.laps[id] || 0) - 1); holdUntil = 0; peek = null; return 1; },
-  lap0(b) { if (!sure(b)) return 0; S.laps[STEPS[S.step].id] = 0; holdUntil = 0; peek = null; return 1; },
+  next() {
+    const s = cur(), to = STEPS[S.step + 1], n = done(s.id), move = () => { const was = shot(); if (to) { goStep(S.step + 1); toast(`انتقلت إلى: ${to.t}`, was); } else { S.end = true; S.at = Date.now(); view = null; } return 'top'; };
+    if (isLap(s) && n < 7) return ask({ t: n ? `العدّاد: ${num(n)} من ${num(7)}` : 'لم يُسجَّل أي شوط', p: `لم تكتمل أشواط ${s.t} في العدّاد، و${to.t} بعد إتمام ${s.t}.`, yes: 'أتممت السبعة دون العدّاد، انتقل', no: `ابقَ في ${s.t}`, risk: 1 }, move);
+    if (to) return move();
+    const left = STEPS.filter(short);
+    return ask({ t: 'هل صلّيت ركعتي طواف النساء؟', p: left.length ? `تنبيه: لم يكتمل العدّاد في ${left.map(x => `${x.t} (${num(done(x.id))} من ${num(7)})`).join('، و')}.` : 'بهاتين الركعتين تتم أعمال العمرة المفردة.', yes: 'نعم، تمّت العمرة', no: 'لا، ليس بعد', risk: left.length }, move);
+  },
+  prev() { if (S.end) { S.end = false; view = null; } else view = Math.max(0, S.step - 1); return 'top'; },
+  begin() {
+    const s = cur(); S.times[s.id] = [S.at = Date.now()]; peek = null; buzz(60);
+    toast(`بدأ الشوط الأول. سجّله حين ${s.kind === 'sai' ? 'تصل إلى المروة' : 'تعود إلى محاذاة الحجر الأسود'}.`);
+    return 'top';
+  },
+  lap(b, held) {
+    const s = cur(), n = done(s.id), t = lastTime(s.id), gap = Date.now() - t, soon = t && gap >= 0 && gap < LEAST[s.kind];
+    if (n >= 7) return 0;
+    if (held && !soon) return count();
+    return ask(soon
+      ? { t: 'هذا أسرع من المعتاد', p: `${n ? `سجّلت الشوط ${ORD[n - 1]}` : 'بدأت'} ${ago(t)}. هل أتممت بعده شوطًا كاملًا؟`, yes: `نعم، أتممت الشوط ${ORD[n]}`, no: 'لا، ضغطت بالخطأ', risk: 1 }
+      : { t: `هل أتممت الشوط ${ORD[n]}؟`, p: s.kind === 'sai' ? `يتمّ هذا الشوط بالوصول إلى ${target(n)}.` : 'يتمّ الشوط بالعودة إلى محاذاة الحجر الأسود.', yes: 'نعم، سجّله', no: 'لا، لم أتمّه بعد' }, count);
+  },
+  fix,
+  less() { const { id } = cur(), n = done(id) - 1; if (n < 0) return 0; S.laps[id] = n; S.times[id] = times(id).slice(0, n + 1); S.at = Date.now(); peek = null; fix(); return 1; },
+  more() { const { id } = cur(), n = done(id) + 1, t = times(id).slice(0, n); if (n > 7) return 0; t[n] = null; S.laps[id] = n; S.times[id] = t; S.at = Date.now(); peek = null; fix(); return 1; },
+  lap0() {
+    const s = cur();
+    return ask({ t: `تصفير أشواط ${s.t}؟`, p: `${done(s.id) ? `المسجّل ${shots(done(s.id))}. ` : ''}ستبدأ العدّ من الشوط الأول.`, yes: 'نعم، صفّر الأشواط', no: 'لا، أبقِ العدّ', risk: 1 }, () => { const was = shot(); delete S.laps[s.id]; delete S.times[s.id]; peek = null; toast(`صُفّرت أشواط ${s.t}`, was); return 'top'; });
+  },
+  yes() { const then = answer; answer = null; sheet.close(); return then ? then() : 0; },
+  undo() { if (!undone) return 0; Object.assign(S, undone); undone = null; view = peek = null; toast(`رجعت إلى: ${active() ? where() : 'ما قبل التغيير'}`); return 'top'; },
   peek(b) { peek = +b.dataset.i; return 1; },
   rep(b) { const n = Math.min(+b.dataset.n, (S.reps[b.dataset.id] || 0) + 1); S.reps[b.dataset.id] = n; buzz(n === +b.dataset.n ? 120 : 20); return 1; },
-  rep0(b) { S.reps[b.dataset.id] = 0; return 1; },
-  tl() { S.talbiya++; buzz(20); return 1; }, untl() { S.talbiya--; return 1; }, tl0(b) { if (!sure(b)) return 0; S.talbiya = 0; return 1; },
-  tb() { S.tasbih++; buzz([34, 67, 100].includes(S.tasbih) ? 150 : 20); return 1; }, untb() { S.tasbih--; return 1; }, tb0(b) { if (S.tasbih < 100 && !sure(b)) return 0; S.tasbih = 0; return 1; },
+  unrep(b) { const c = S.reps[b.dataset.id] || 0; if (c >= +b.dataset.n) { toast('صُفّر العدّاد', shot()); S.reps[b.dataset.id] = 0; } else S.reps[b.dataset.id] = Math.max(0, c - 1); return 1; },
+  tl() { S.talbiya++; buzz(20); return 1; }, untl() { S.talbiya = Math.max(0, S.talbiya - 1); return 1; },
+  tl0() { const was = shot(); S.talbiya = 0; toast('صُفّر عدّاد التلبية', was); return 1; },
+  tb() { S.tasbih++; buzz([34, 67, 100].includes(S.tasbih) ? 150 : 20); return 1; }, untb() { S.tasbih = Math.max(0, S.tasbih - 1); return 1; },
+  tb0() { const was = shot(); S.tasbih = 0; toast('صُفّر التسبيح', was); return 1; },
   copy(b) {
     const text = b.closest('.nia').querySelector('p').textContent, say = t => { b.textContent = t; setTimeout(() => { if (b.isConnected) b.textContent = 'نسخ'; }, 1600); };
     const old = () => { const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch { /* ممنوع */ } t.remove(); say(ok ? 'تم النسخ' : 'تعذّر النسخ'); };
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => say('تم النسخ'), old); else old();
   },
   settings, steps, close() { sheet.close(); },
-  fs(b) { S.fs = +b.dataset.v; settings(); return 1; }, who(b) { S.proxy = !!b.dataset.v; settings(); return 1; },
-  restart(b) { if (!S.end && !sure(b)) return 0; clear(); if (sheet.open) sheet.close(); return 'top'; },
+  fs(b) { S.fs = +b.dataset.v; settings(); return 1; }, theme(b) { S.theme = +b.dataset.v; settings(); return 1; },
+  who(b) {
+    const v = !!b.dataset.v, set = () => { S.proxy = v; settings(); return 1; }; if (v === S.proxy) return 0;
+    return active() && S.step ? ask({ t: 'تغيير صاحب العمرة؟', p: `بدأت هذه العمرة عن ${whose() || 'نفسك'}. والتغيير يبدّل نص النية في المراحل الباقية.`, yes: 'نعم، غيّر', no: 'لا، أبقها كما هي', risk: 1 }, set) : set();
+  },
+  restart() { return ask({ t: 'تصفير العمرة وكل العدّادات؟', p: `${active() ? `المسجّل الآن: ${where()}. ` : ''}يمكنك استرجاعها بعد ذلك من الإعدادات.`, yes: 'نعم، صفّر الكل', no: 'لا، أبقها', risk: 1 }, () => { toast('صُفّرت العمرة', wipe()); return 'top'; }); },
+  renew() {
+    return ask({ t: 'بدء عمرة جديدة؟', p: `${S.end ? '' : `المسجّل الآن: ${where()}. `}ستبدأ الأشواط والعدّادات من الصفر، ويمكنك استرجاع العمرة السابقة من الإعدادات.`, yes: 'نعم، ابدأ عمرة جديدة', no: S.end ? 'لا' : 'لا، أتابع عمرتي', risk: !S.end }, () => {
+      wipe(); goStep(0); if (route === 'umra-run') return 'top'; location.hash = 'umra-run';
+    });
+  },
+  restore() { const now = shot(); Object.assign(S, S.old); S.old = hasProgress(now) ? now : null; view = peek = null; sheet.close(); toast('استُرجع ما قبل التصفير'); return 'top'; },
   install() { if (installEvent) { installEvent.prompt(); installEvent = null; return 1; } },
 };
+// ارتعاش اليد قد يضغط زر العدّ مرتين في لحظة
+let tapped = 0;
+function act(b, held) {
+  const name = b.dataset.do, now = performance.now();
+  if (['tl', 'tb', 'rep'].includes(name)) { if (now - tapped < 140) return 0; tapped = now; }
+  const r = DO[name](b, held); save();
+  if (r && r !== 'stay') draw(r === 'top');
+  return r;
+}
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-do]'); if (!b || b.disabled) { if (e.target === sheet) sheet.close(); return; }
-  const r = DO[b.dataset.do](b); save();
-  if (r) { if (r === 'top' && b.tagName === 'A') e.preventDefault(); draw(r === 'top'); }
+  const b = e.target.closest('[data-do]');
+  if (!b || b.disabled) {   // خارج النافذة يغلقها، وحوافها لا
+    if (e.target === sheet) { const r = sheet.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) sheet.close(); }
+    return;
+  }
+  const r = act(b);
+  if (b.tagName === 'A' && (r === 'top' || r === 'stay')) e.preventDefault();
 });
 sheet.addEventListener('input', e => { if (e.target.id === 'who-name') { S.name = e.target.value; save(); draw(); } });
 addEventListener('hashchange', go);
