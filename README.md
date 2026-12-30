@@ -7,6 +7,7 @@ An Arabic, step-by-step guide to ʿUmrah Mufradah (Ahl al-Bayt school) in one fi
 ## How it opens
 
 - **In a browser** (Chrome on Android, any computer): the full app, with counters that vibrate, saved progress and settings. Closing it and coming back, with or without a connection, opens the same page at the same place with the same counts, even if the browser app was forced to close right after a tap.
+- **In a private (incognito) window**: the full app, but the browser erases the progress when the window is closed. Pages cannot reliably detect this, so the cover shows a note about it the first time the guide is opened in a browser; a new private window always counts as a first time.
 - **In a viewer that runs code but blocks saving**: the full app. The counts survive a reload while the page stays open, but not closing it.
 - **In a preview that blocks code** (such as the iPhone preview in WhatsApp and Files): the same guide as a plain page. The circuit counters still work by tapping, but go back to the start when the file is closed.
 

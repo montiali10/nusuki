@@ -461,8 +461,8 @@ const carried = () => {
   const h = location.hash, only = (k, v) => typeof v === 'string' && k !== 'name' ? 0 : v;   // العنوان قد يأتي من رابط: لا نقبل منه نصًّا إلا الاسم
   try { return JSON.parse(decodeURIComponent(h.slice(h.indexOf('~') + 1)), only) || {}; } catch { return {}; }
 };
-let canSave = true;
-try { localStorage.setItem(KEY, localStorage.getItem(KEY) || '{}'); } catch { canSave = false; }
+let canSave = true, first = false;   // first: أول فتح في هذا المتصفح
+try { first = localStorage.getItem(KEY) === null; localStorage.setItem(KEY, localStorage.getItem(KEY) || '{}'); } catch { canSave = false; }
 let S = Object.assign(fresh(), canSave ? stored(KEY) : carried());
 let place = Object.assign({ at: '', peek: null, y: 0, rev: 0 }, stored(PLACE));
 const carry = () => { if (!canSave) try { history.replaceState(null, '', `#${route}~${encodeURIComponent(JSON.stringify(S))}`); } catch { /* لا سبيل للحفظ */ } };
@@ -503,6 +503,7 @@ async function newest() {
   if (!canSave) return;
   const late = new Promise(r => setTimeout(r, 1500));   // لا نؤخّر فتح الصفحة إن تعطّل القرص
   const kept = await Promise.race([disk('readonly', o => o.get(0)).catch(() => null), late]) || {};
+  if (kept.S) first = false;
   if (kept.S && kept.S.rev > S.rev) { S = Object.assign(fresh(), kept.S); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* النسخة الثانية باقية */ } }
   if (kept.place && kept.place.rev > place.rev) place = kept.place;
 }
@@ -593,11 +594,13 @@ function savedBox() {
   if (!standalone() && !isFile) more += (more ? ' ' : '') + (ios ? 'أضفه إلى الشاشة الرئيسية من زر المشاركة، ثم افتحه من أيقونته مرة واحدة قبل السفر وأنت متصل.' : 'أضفه إلى الشاشة الرئيسية ليسهل فتحه في الحرم.');
   return `<div class="saved" id="saved" role="status">${I[i]}<div><b>${a}</b>${more ? `<small>${more}</small>` : ''}${installEvent && !standalone() ? '<button data-do="install">إضافة إلى الشاشة الرئيسية</button>' : ''}</div></div>`;
 }
+// لا تكشف المتصفحات التصفح الخاص للصفحات، لكن كل نافذة خاصة جديدة تبدأ فارغة كأنها أول فتح، فننبّه في أول فتح فقط
+const privateNote = () => first && canSave && !standalone() ? `<div class="saved" id="private">${I.warn}<div>إن كنت تتصفح في وضع التصفح الخاص (المتخفي) فسيُمحى تقدّمك عند إغلاقه. افتح الدليل في نافذة عادية.</div></div>` : '';
 function home() {
   const s = STEPS[S.step], n = S.laps[s.id] || 0;
   const go = S.on && !S.end ? `تابع عمرتك: ${s.t}${s.kind === 'tawaf' || s.kind === 'sai' ? (n >= 7 ? '' : `، الشوط ${ORD[n]}`) : ''}` : 'ابدأ العمرة';
   return `<div class="hero">${PART.hero}<div class="say"><h1>نُسُكي</h1><p>دليلك في العمرة المفردة، خطوةً بخطوة</p></div></div>
-  <main class="wrap"><div class="start"><a class="btn" href="#umra-run" data-do="go">${go}</a></div>${savedBox()}
+  <main class="wrap"><div class="start"><a class="btn" href="#umra-run" data-do="go">${go}</a></div>${savedBox()}${privateNote()}
   <section><h2>أعمال العمرة المفردة</h2><ol class="path">${STEPS.map((x, i) => `<li class="${S.on && (i < S.step || S.end) ? 'ok' : S.on && i === S.step ? 'now' : ''}"><a href="#umra-run" data-do="jump" data-i="${i}"><i>${num(i + 1)}</i><span><b>${x.t}</b><span>${x.w}</span></span></a></li>`).join('')}</ol></section>
   <section><h2>أدعية وعدّادات</h2><div class="tools"><a href="#tawaf-duas"><b>أدعية الطواف</b><span>لكل شوط دعاء</span></a><a href="#sai-duas"><b>أدعية السعي</b><span>مع عدّاد التكرار</span></a><a href="#tasbih"><b>تسبيح الزهراء (ع)</b><span>٣٤ ثم ٣٣ ثم ٣٣</span></a><a href="#adab"><b>آداب ومستحبات</b><span>دخول مكة والمسجد</span></a><a href="#ihram" class="all"><b>ما يحرم على المُحرِم</b><span>قائمة مختصرة للرجال والنساء</span></a></div></section></main>
   ${PART.fadl}${PART.foot}`;
